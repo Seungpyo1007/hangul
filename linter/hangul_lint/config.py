@@ -9,12 +9,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 CONFIG_NAME = ".hangul.toml"
+STYLES = ("handa", "hapnida", "haeyo")  # 한다체, 합니다체, 해요체
 
 
 @dataclass
 class Config:
     path: Path | None = None  # 설정 파일 경로(없으면 기본값)
-    style_default: str = "handa"  # handa(한다체) | hapnida(합니다체)
+    style_default: str = "handa"  # handa(한다체) | hapnida(합니다체) | haeyo(해요체)
     style_enforce: bool = False  # True면 문서의 다수 문체와 상관없이 기본 문체를 강제
     style_source: str = "config"  # 기준 문체를 정한 곳: config(설정) | existing(편집 전 문서, 훅이 정함)
     modality_form: str = "haeya"  # haeya('해야 한다') | hayeoya('하여야 한다')
@@ -66,7 +67,7 @@ def load_config(path: str | os.PathLike | None) -> Config:
     paths = data.get("paths", {})
     cfg = Config(
         path=path,
-        style_default=_choice(style.get("default", "handa"), ("handa", "hapnida"), "handa"),
+        style_default=_choice(style.get("default", "handa"), STYLES, "handa"),
         style_enforce=bool(style.get("enforce", False)),
         modality_form=_choice(modality.get("form", "haeya"), ("haeya", "hayeoya"), "haeya"),
         contested=_choice(ortho.get("contested", "error"), ("error", "warn", "off"), "error"),

@@ -181,7 +181,8 @@ def _emit(out: list[Sentence], seg: str, base: int, a: int, b: int, ui: int) -> 
 
 # ---------------------------------------------------------------- 끝말 분류
 _B_FINAL = "".join(chr(0xAC00 + c) for c in range(11172) if c % 28 == 17)  # ㅂ 받침 음절(합·됩·습…)
-HAPSYO = re.compile(rf"(?:[{_B_FINAL}](?:니다|니까)|십시오|시오|세요)$")  # '아니다'는 제외, '하세요'는 포함
+HAPSYO = re.compile(rf"(?:[{_B_FINAL}](?:니다|니까|시다)|십시오|시오|세요)$")  # '아니다'는 제외, '하세요'·'합시다'는 포함
+SEYO = re.compile(r"세요$")  # 합니다체와 해요체 문서에 함께 쓰는 '~하세요'
 HAEYO = re.compile(r"(?:(?<![필중개수주소강동풍])요|죠)$")
 # 한다체의 청유·명령: '살펴보자', '참고하라'. '사용자', '참가자' 같은 명사와 겹치지 않는 어간만 둔다.
 PROPOSE = re.compile(

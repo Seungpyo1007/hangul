@@ -9,7 +9,7 @@
   - 경고: 세션 상태에 쌓았다가 Stop에서 한 번만 보여 준다.
 - 설정 파일이 없으면 표기·조사(R1·R2) 오류를 알리기만 한다. 고치지도 막지도 않는다(개인 노트 보호).
 - 이번 편집으로 바뀐 줄의 결과만 다룬다. 기존 위반 때문에 편집이 막히지 않게 하기 위해서다.
-- 기존 문서를 고칠 때는 원래 있던 문장의 문체(한다체·합니다체)를 기준으로 삼는다.
+- 기존 문서를 고칠 때는 원래 있던 문장의 문체(한다체·합니다체·해요체)를 기준으로 삼는다.
 - HANGUL_LINT=off면 아무것도 하지 않는다.
 
 환경 변수
@@ -34,6 +34,7 @@ from pathlib import Path
 
 from .config import Config, find_config, load_config
 from .document import Document, Finding
+from .segment import SEYO, tail
 from .engine import lint_text
 from .fix import apply_fixes
 from .hangul import has_hangul
@@ -209,8 +210,11 @@ def in_changed(f: Finding, changed: set[int] | None) -> bool:
     return changed is None or f.line in changed
 
 
+CLASS_STYLE = {"HANDA": "handa", "HAPSYO": "hapnida", "HAEYO": "haeyo"}
+
+
 def original_style(text: str, changed: set[int] | None) -> str | None:
-    """편집 전부터 있던 줄의 문체가 한쪽으로 뚜렷하면 그 문체(HANDA|HAPSYO)."""
+    """편집 전부터 있던 줄의 문체가 한쪽으로 뚜렷하면 그 문체(HANDA|HAPSYO|HAEYO)."""
     if changed is None:
         return None
     doc = Document.from_text(text)
@@ -219,8 +223,11 @@ def original_style(text: str, changed: set[int] | None) -> str | None:
         if doc.line_col(s.start)[0] in changed or doc.units[s.unit].kind not in PROSE:
             continue
         cls = doc.sentence_class(i)
-        if cls in ("HANDA", "HAPSYO"):
-            c[cls] += 1
+        if cls not in CLASS_STYLE:
+            continue
+        if cls == "HAPSYO" and SEYO.search(tail(doc.sentence_text(i))[0]):
+            continue  # '~하세요'만으로는 합니다체인지 해요체인지 알 수 없다
+        c[cls] += 1
     total = sum(c.values())
     if total < 3:
         return None
@@ -229,10 +236,9 @@ def original_style(text: str, changed: set[int] | None) -> str | None:
 
 
 def with_style(cfg: Config, style: str | None) -> Config:
-    if not style:
+    if not style or style not in CLASS_STYLE:
         return cfg
-    return replace(cfg, style_default="hapnida" if style == "HAPSYO" else "handa", style_enforce=True,
-                   style_source="existing")
+    return replace(cfg, style_default=CLASS_STYLE[style], style_enforce=True, style_source="existing")
 
 
 # ── 결과 다루기 ────────────────────────────────────────────────────

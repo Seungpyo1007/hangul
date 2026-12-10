@@ -11,6 +11,7 @@ from hangul_lint.segment import classify
         ("유효한 주소는 아니다.", "HANDA"),
         ("요청을 처리합니다.", "HAPSYO"),
         ("버전을 확인하세요.", "HAPSYO"),
+        ("함께 시작합시다.", "HAPSYO"),
         ("요청을 처리해요.", "HAEYO"),
         ("이것이 필요.", "NOUNSTOP"),
         ("배포 완료.", "NOUNSTOP"),

@@ -103,3 +103,12 @@ def test_main_never_fails(monkeypatch, capsys):
     monkeypatch.setenv("HANGUL_LINT", "off")
     assert hook.main(["post-tool-use"]) == 0
     assert capsys.readouterr().out == ""
+
+
+def test_edit_follows_existing_haeyo_doc(env):
+    doc = env / "docs" / "h.md"
+    doc.write_text("설정을 바꿀 수 있어요. 값은 바로 반영돼요. 로그는 남아요.\n\n새 줄을 추가한다.\n", encoding="utf-8")
+    patch = [{"oldStart": 1, "newStart": 1, "lines": [" 설정", " ", "+새 줄을 추가한다."]}]
+    post(env, doc, tool="Edit", resp={"structuredPatch": patch})
+    assert "기존 문장의 문체는 해요체" in stop(env)["reason"]
+
