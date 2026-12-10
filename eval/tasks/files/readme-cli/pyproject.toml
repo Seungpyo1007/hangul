@@ -1,0 +1,9 @@
+[project]
+name = "wcount"
+version = "0.3.0"
+description = "Count lines, words and characters in text files"
+requires-python = ">=3.9"
+license = "MIT"
+
+[project.scripts]
+wcount = "wcount:main"

@@ -66,19 +66,24 @@ RUNS = EVAL / "runs"
 sys.path.insert(0, str(ROOT / "linter"))
 
 from hangul_lint.config import Config, find_config, load_config  # noqa: E402
+from hangul_lint.document import Document  # noqa: E402
 from hangul_lint.engine import lint_text  # noqa: E402
 from hangul_lint.hangul import count_syllables  # noqa: E402
+from hangul_lint.segment import FRAGMENT_FORMS, SENTENCE_FORMS, SEYO, tail  # noqa: E402
 
 ARMS = {
     "claude-base": {"tool": "claude", "plugin": None},
     "claude-skill": {"tool": "claude", "plugin": "skill"},
+    "claude-skill-prev": {"tool": "claude", "plugin": "skill-prev"},
     "claude-hook": {"tool": "claude", "plugin": "full"},
     "codex-base": {"tool": "codex", "skill": False},
     "codex-skill": {"tool": "codex", "skill": True},
 }
 PLUGIN_NAME = "hangul"
+PREV_REF = "8e27ab3"  # 글 종류별 문체 규칙을 넣기 전 플러그인(claude-skill-prev 조건)
 PLUGIN_PARTS = {
     "skill": [".claude-plugin", "skills", "linter/hangul_lint", "NOTICE"],
+    "skill-prev": [".claude-plugin", "skills", "linter/hangul_lint", "NOTICE"],
     "full": [".claude-plugin", "skills", "hooks", "bin", "linter/hangul_lint", "NOTICE"],
 }
 KEEP_ENV = {
@@ -137,7 +142,12 @@ def which(name: str) -> str | None:
 
 
 def prepare_plugin(kind: str, dest: Path) -> Path:
-    for part in PLUGIN_PARTS[kind]:
+    if kind == "skill-prev":
+        dest.mkdir(parents=True, exist_ok=True)
+        tar = subprocess.run(["git", "-C", str(ROOT), "archive", "--format=tar", PREV_REF, "--", *PLUGIN_PARTS[kind]],
+                             capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", str(dest)], input=tar, check=True)
+    for part in PLUGIN_PARTS[kind] if kind != "skill-prev" else []:
         src = ROOT / part
         if not src.exists():
             continue
@@ -459,20 +469,74 @@ def check_isolation(init: dict | None, arm: dict, hooks: dict | None = None) -> 
 # ── 측정 ───────────────────────────────────────────────────────────
 
 
-def measure(out_dir: Path, files: list[str]) -> dict:
+REGISTER_CLASS = {"handa": "HANDA", "hapnida": "HAPSYO", "haeyo": "HAEYO"}
+REGISTER_KO = {"handa": "한다체", "hapnida": "합니다체", "haeyo": "해요체", "gaejosik": "개조식"}
+
+
+def task_config(task: dict | None) -> Config:
+    """과제 폴더에 든 설정(용어집 등). 결과 폴더 위쪽의 저장소 설정은 읽지 않아서 모든 조건을 같은 기준으로 잰다."""
+    if task and task.get("files"):
+        cp = FILES / task["files"] / ".hangul.toml"
+        if cp.is_file():
+            return load_config(cp)
+    return Config()
+
+
+def input_lines(task: dict) -> set[str]:
+    """과제가 준 문서의 줄. 결과 문서에서 이 줄(양식 줄, 편집 전 문장)은 문체를 셀 때 뺀다."""
+    paths: list[Path] = [FILES / task["files"]] if task.get("files") else []
+    snap = task.get("snapshot") or {}
+    paths += [ROOT / snap.get("root", ".") / rel for rel in snap.get("include", [])]
+    out: set[str] = set()
+    for p in paths:
+        for f in ([p] if p.is_file() else sorted(p.rglob("*.md"))):
+            out.update(x.strip() for x in f.read_text(encoding="utf-8").splitlines() if x.strip())
+    return out
+
+
+def register_fit(text: str, register: str, skip: set[str]) -> tuple[int, int]:
+    """(목표 문체로 쓴 문장 수, 센 문장 수). 개조식은 명사형·개조식 끝맺음을 센다.
+    '~하세요'는 합니다체와 해요체 어느 쪽에도 맞는 것으로 친다."""
+    doc = Document.from_text(text)
+    match = total = 0
+    for i, s in enumerate(doc.sentences):
+        if doc.unit_of(i).kind not in PROSE_UNITS or doc.line_text(doc.line_col(s.start)[0]).strip() in skip:
+            continue
+        cls = doc.sentence_class(i)
+        core = tail(doc.sentence_text(i))[0]
+        if register == "gaejosik":
+            if cls in SENTENCE_FORMS or cls in FRAGMENT_FORMS:
+                total += 1
+                match += cls in FRAGMENT_FORMS
+            continue
+        end = s.start + len(core)
+        if cls not in SENTENCE_FORMS or doc.in_quote(end - 1, end):
+            continue
+        total += 1
+        seyo = cls == "HAPSYO" and SEYO.search(core) and register in ("hapnida", "haeyo")
+        match += cls == REGISTER_CLASS[register] or bool(seyo)
+    return match, total
+
+
+def measure(out_dir: Path, files: list[str], task: dict | None = None) -> dict:
     per_file = []
     rules: Counter = Counter()
     levels: Counter = Counter()
     styles: Counter = Counter()
     syllables = 0
     notes: list[str] = []
+    cfg = task_config(task)
+    reg = {"register": task["register"], "match": 0, "sentences": 0} if task and task.get("register") else None
+    skip = input_lines(task) if reg is not None else set()
     for rel in files:
         p = out_dir / rel
         text = p.read_text(encoding="utf-8")
-        cp = find_config(p.parent)
-        cfg = load_config(cp) if cp else Config()
         res = lint_text(text, rel, cfg, "full")
         doc = res.doc
+        if reg is not None and (not task.get("output") or task["output"] not in files or rel == task["output"]):
+            m, t = register_fit(text, task["register"], skip)
+            reg["match"] += m
+            reg["sentences"] += t
         syl = count_syllables(doc.text)
         syllables += syl
         file_rules = Counter(f.rule for f in res.findings)
@@ -498,6 +562,8 @@ def measure(out_dir: Path, files: list[str]) -> dict:
         "warnings": levels["warning"],
         "rules": dict(rules),
         "styles": dict(styles),
+        "register": None if reg is None else {**reg, "share": round(reg["match"] / reg["sentences"], 3)
+                                               if reg["sentences"] else None},
         "notes": notes,
         "per_1k": {
             "errors": round(levels["error"] / k, 2) if k else None,
@@ -617,7 +683,7 @@ def run_one(job: dict, args, run_dir: Path, plugins: dict[str, Path], snapshots:
         if not files:
             record["invalid"] = record.get("invalid", []) + ["결과 문서 없음"]
         else:
-            record["metrics"] = measure(rec_dir / "out", files)
+            record["metrics"] = measure(rec_dir / "out", files, task)
         return record
     finally:
         if arm["tool"] == "claude":
@@ -853,10 +919,12 @@ def cmd_measure(args) -> int:
         run_dir = Path(d)
         path = run_dir / "results.jsonl"
         recs = [json.loads(x) for x in path.open(encoding="utf-8")]
+        meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
+        defs = {t["id"]: t for t in meta.get("task_defs") or []}
         for r in recs:
             out = run_dir / r["arm"] / r["task"] / str(r["idx"]) / "out"
             if r.get("outputs"):
-                r["metrics"] = measure(out, r["outputs"])
+                r["metrics"] = measure(out, r["outputs"], defs.get(r["task"]))
         path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in recs), encoding="utf-8")
         print(write_report([run_dir]))
     return 0
@@ -955,6 +1023,30 @@ def write_report(run_dirs: list[Path]) -> str:
             st = r["metrics"]["styles"]
             lines.append(f"| {a} | {r['task']}#{r['idx']} | {st.get('HANDA', 0)} | {st.get('HAPSYO', 0)} | {st.get('HAEYO', 0)} | "
                          f"{st.get('NOMINAL', 0)} | {st.get('NOUNSTOP', 0)} | {st.get('FRAGMENT', 0)} |")
+
+    defs = {t["id"]: t for m in metas for t in m.get("task_defs") or []}
+    reg_tasks = [t for t in tasks if defs.get(t, {}).get("register")]
+    if reg_tasks:
+        lines += ["", "## 문체 적합도 (목표 문체로 쓴 문장 비율, 평균)", "",
+                  "기준: 스킬 조건이 과제의 최소 비율 이상, 이전 스킬 이상, 기본 조건보다 0.1 넘게 낮지 않음.", "",
+                  "| 과제 | 목표 문체 | 최소 | " + " | ".join(arms) + " | 판정 |", "|---|---|---|" + "---|" * len(arms) + "---|"]
+        for t in reg_tasks:
+            d = defs[t]
+            means = {a: _mean([(r["metrics"].get("register") or {}).get("share") for r in by_arm[a] if r["task"] == t])
+                     for a in arms}
+            sk, prev, base = means.get("claude-skill"), means.get("claude-skill-prev"), means.get("claude-base")
+            verdict = "-"
+            if sk is not None:
+                ok = sk >= d.get("register_min", 0) and (prev is None or sk >= prev) and (base is None or sk >= base - 0.1)
+                verdict = "충족" if ok else "미충족"
+            lines.append(f"| {t} | {REGISTER_KO[d['register']]} | {d.get('register_min', '-')} | "
+                         + " | ".join(_fmt(means[a]) for a in arms) + f" | {verdict} |")
+        sk_rs = [r for r in by_arm.get("claude-skill", []) if r["task"] in reg_tasks]
+        if sk_rs:
+            edit = _mean([r["metrics"]["errors"] + r["metrics"]["warnings"] for r in sk_rs if r.get("kind") == "edit"])
+            lines += ["", f"- claude-skill 검사기 위반: 1,000음절당 {_fmt(rate(sk_rs, 'total'))}건(기준 0.5건 이하), "
+                          f"편집 과제 평균 {_fmt(edit, 1)}건(기준 1건 이하)",
+                      "- 말투 판정(`judge.py llm --prompt register`): 기본 조건이나 이전 스킬이 두 순서 모두 이긴 쌍이 없어야 함"]
 
     edit_arms = {a: _mean([r["metrics"]["errors"] + r["metrics"]["warnings"] for r in by_arm[a] if r.get("kind") == "edit"])
                  for a in arms}

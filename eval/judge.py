@@ -31,6 +31,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_eval as R  # noqa: E402
 
 CRITERIA = ["표기", "일관성", "자연스러움", "명확성"]
+REGISTER_CRITERIA = ["말투"]
+REGISTER_PROMPT = """너는 한국어 문서 편집자다. 같은 과제로 쓴 문서 두 개(A, B)를 비교한다.
+
+과제: {task}
+
+{content}의 옳고 그름, 깊이, 분량, 구성은 평가하지 않는다. 문장 끝맺음(한다체, 합니다체, 해요체, 개조식 등)이 이 문서의 종류와 읽는 사람에게 맞는지만 평가한다.
+
+평가 기준(1~5점)
+1. 말투: 이런 종류의 한국어 문서를 사람이 쓸 때 흔히 쓰는 말투인가, 문서 안에서 말투가 일관된가, 기존 문서나 주어진 양식이 있으면 그 말투를 따랐는가
+
+말투가 더 알맞은 쪽을 고른다. 차이가 거의 없으면 tie로 한다.
+설명 없이 아래 형식의 JSON 한 줄로만 답한다.
+{{"scores": {{"A": [말투], "B": [말투]}}, "winner": "A" 또는 "B" 또는 "tie", "reason": "한두 문장"}}
+
+<문서 A>
+{a}
+</문서 A>
+
+<문서 B>
+{b}
+</문서 B>
+"""
 PROMPT = """너는 한국어 기술 문서 편집자다. 같은 과제로 쓴 문서 두 개(A, B)를 비교한다.
 
 과제: {task}
@@ -123,8 +145,9 @@ def ask(prompt: str, args) -> dict | None:
 
 def judge_pair(task: dict, ra: dict, rb: dict, args) -> dict:
     ta, tb = doc_text(ra), doc_text(rb)
-    v1 = ask(PROMPT.format(task=task["prompt"], content=task.get("judge_content", "설계 내용"), a=ta, b=tb), args)  # A=앞 조건
-    v2 = ask(PROMPT.format(task=task["prompt"], content=task.get("judge_content", "설계 내용"), a=tb, b=ta), args)  # A=뒤 조건
+    tpl = REGISTER_PROMPT if getattr(args, "prompt", "style") == "register" else PROMPT
+    v1 = ask(tpl.format(task=task["prompt"], content=task.get("judge_content", "설계 내용"), a=ta, b=tb), args)  # A=앞 조건
+    v2 = ask(tpl.format(task=task["prompt"], content=task.get("judge_content", "설계 내용"), a=tb, b=ta), args)  # A=뒤 조건
     def pick(v, first_is_x):
         if not v:
             return None
@@ -173,31 +196,32 @@ def cmd_llm(args) -> int:
             r = fu.result()
             results.append(r)
             print(f"[{r['x']} vs {r['y']} · {r['task']}] 순서별 {r['orders']} → {r['final']}", flush=True)
-    out = run_dirs[0] / "judge.jsonl"
+    register = getattr(args, "prompt", "style") == "register"
+    out = run_dirs[0] / ("judge-register.jsonl" if register else "judge.jsonl")
     with open(out, "a", encoding="utf-8") as f:
         for r in results:
             f.write(json.dumps({**r, "model": args.model, "effort": args.effort,
                                 "runs": [d.name for d in run_dirs]}, ensure_ascii=False) + "\n")
-    print(summarize(results))
+    print(summarize(results, REGISTER_CRITERIA if register else CRITERIA))
     return 0
 
 
-def _avg(rows):
-    rows = [r for r in rows if isinstance(r, list) and len(r) == len(CRITERIA)]
+def _avg(rows, n: int = len(CRITERIA)):
+    rows = [r for r in rows if isinstance(r, list) and len(r) == n]
     if not rows:
         return None
-    return [round(sum(float(r[i]) for r in rows) / len(rows), 2) for i in range(len(CRITERIA))]
+    return [round(sum(float(r[i]) for r in rows) / len(rows), 2) for i in range(n)]
 
 
-def summarize(results: list[dict]) -> str:
-    lines = ["| 비교 | 뒤 조건 승 | 무승부 | 앞 조건 승 | 판정 실패 | 평균 점수 앞 조건(표기·일관성·자연스러움·명확성) | 평균 점수 뒤 조건 |",
+def summarize(results: list[dict], criteria: list[str] = CRITERIA) -> str:
+    lines = [f"| 비교 | 뒤 조건 승 | 무승부 | 앞 조건 승 | 판정 실패 | 평균 점수 앞 조건({'·'.join(criteria)}) | 평균 점수 뒤 조건 |",
              "|---|---|---|---|---|---|---|"]
     pairs = sorted({(r["x"], r["y"]) for r in results})
     for x, y in pairs:
         rs = [r for r in results if (r["x"], r["y"]) == (x, y)]
         c = {k: sum(1 for r in rs if r["final"] == k) for k in ("y", "tie", "x", "error")}
-        sx = _avg([s for r in rs for s in r["scores_x"]])
-        sy = _avg([s for r in rs for s in r["scores_y"]])
+        sx = _avg([s for r in rs for s in r["scores_x"]], len(criteria))
+        sy = _avg([s for r in rs for s in r["scores_y"]], len(criteria))
         lines.append(f"| {x} → {y} | {c['y']} | {c['tie']} | {c['x']} | {c['error']} | {sx} | {sy} |")
     return "\n".join(lines)
 
@@ -240,6 +264,8 @@ def main(argv=None) -> int:
     p.add_argument("--effort", default="medium")
     p.add_argument("--budget", type=float, default=3.0)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--prompt", choices=["style", "register"], default="style",
+                   help="style=문장 품질 네 항목(기본), register=말투가 문서 종류에 맞는지만(judge-register.jsonl)")
     p.add_argument("--claude", default=R.which("claude") or "claude")
     p.set_defaults(func=cmd_llm)
     p = sub.add_parser("export")
