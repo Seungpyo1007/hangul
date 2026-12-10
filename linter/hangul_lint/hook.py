@@ -236,7 +236,7 @@ def original_style(text: str, changed: set[int] | None) -> str | None:
 
 
 def with_style(cfg: Config, style: str | None) -> Config:
-    if not style or style not in CLASS_STYLE:
+    if not style or style not in CLASS_STYLE or cfg.style_default == "gaejosik":
         return cfg
     return replace(cfg, style_default=CLASS_STYLE[style], style_enforce=True, style_source="existing")
 
@@ -306,7 +306,7 @@ def post_tool_use(inp: dict) -> dict | None:
         return {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": "\n".join(msg + cap(lines))}}
 
     with State(session_dir(inp)) as st:
-        style = original_style(text, changed)
+        style = None if cfg.style_default == "gaejosik" else original_style(text, changed)
         if style:
             st.data["style"][str(p)] = style
         else:

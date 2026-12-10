@@ -5,6 +5,8 @@
   '~하세요'는 합니다체와 해요체 문서에 함께 쓰므로 다수를 셀 때 빼고, 한다체 문서에서만 표시한다.
 - 문장으로 쓴 문단 속 명사형 종결('~함', '완료.')을 표시한다.
 - 목록: 같은 깊이 형제 항목이 3개 이상일 때만, 문장형과 개조식이 섞이면 소수 쪽을 표시한다.
+- 개조식 문서(gaejosik)는 방향이 반대다. 문단과 목록에 섞인 문장형 끝맺음을 표시하고,
+  문체를 강제하면 목록의 문장형 항목을 모두 표시한다.
 - 표와 제목은 검사하지 않는다. 끝이 따옴표 안인 문장(UI 문구 인용)도 건너뛴다.
 """
 
@@ -62,6 +64,7 @@ def _warn(doc: Document, rule: str, i: int, message: str) -> Finding:
 def check(doc: Document, ctx) -> list[Finding]:
     cfg = ctx.config
     out: list[Finding] = []
+    gaejo = cfg.style_default == "gaejosik"
     default = STYLE_CLASS.get(cfg.style_default)
 
     # ---- 서술문 문체
@@ -94,18 +97,26 @@ def check(doc: Document, ctx) -> list[Finding]:
         out.append(_warn(doc, "R4.style", i,
                          f"문체 혼용: {basis}는 {NAME[target]}, 이 문장은 {NAME[cls]}. {hint}".rstrip(". ")))
 
-    # ---- 문장으로 쓴 문단 속 명사형 종결
+    # ---- 문단 속 끝맺음 섞임: 문장 문단의 명사형 종결, 개조식 문서는 개조식 문단의 문장형 종결
     for ui, idxs in doc.unit_sentences.items():
         u = doc.units[ui]
         if u.kind not in ("para", "quote"):
             continue
         classes = [doc.sentence_class(i) for i in idxs]
-        if not any(c in SENTENCE_FORMS for c in classes):
+        if not gaejo:
+            if not any(c in SENTENCE_FORMS for c in classes):
+                continue
+            for i, c in zip(idxs, classes):
+                if c in ("NOMINAL", "NOUNSTOP"):
+                    out.append(_warn(doc, "R4.nominal", i,
+                                     "문장으로 쓴 문단에 명사형 종결('~함', '완료.')이 섞였다. 문장으로 끝맺는다"))
+            continue
+        if not any(c in ("NOMINAL", "NOUNSTOP") for c in classes):
             continue
         for i, c in zip(idxs, classes):
-            if c in ("NOMINAL", "NOUNSTOP"):
+            if c in SENTENCE_FORMS and not _quoted_end(doc, i):
                 out.append(_warn(doc, "R4.nominal", i,
-                                 "문장으로 쓴 문단에 명사형 종결('~함', '완료.')이 섞였다. 문장으로 끝맺는다"))
+                                 "개조식 문단에 문장형 끝맺음('~한다', '~합니다')이 섞였다. 명사형('~함', '~해야 함')으로 끝맺는다"))
 
     # ---- 목록: 문장형·개조식 혼용
     groups: dict[int, list[int]] = defaultdict(list)
@@ -127,9 +138,15 @@ def check(doc: Document, ctx) -> list[Finding]:
             elif doc.sentence_class(last) in FRAGMENT_FORMS:
                 kinds.append((last, "frag"))
         cnt = Counter(k for _, k in kinds)
+        if gaejo and cfg.style_enforce:
+            basis = BASIS.get(cfg.style_source, BASIS["config"])
+            for last, k in kinds:
+                if k == "sent" and not _quoted_end(doc, last):
+                    out.append(_warn(doc, "R4.list", last, f"{basis}가 개조식이다. 목록 항목을 명사형으로 끝맺는다"))
+            continue
         if len(kinds) < 3 or len(cnt) < 2:
             continue
-        major = max(cnt, key=lambda k: (cnt[k], k == kinds[0][1]))
+        major = "frag" if gaejo else max(cnt, key=lambda k: (cnt[k], k == kinds[0][1]))
         for last, k in kinds:
             if k != major:
                 out.append(_warn(doc, "R4.list", last,

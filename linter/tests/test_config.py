@@ -9,6 +9,7 @@ def write(tmp_path, text):
 
 def test_style_values_and_fallback(tmp_path):
     assert load_config(write(tmp_path, '[style]\ndefault = "haeyo"\n')).style_default == "haeyo"
+    assert load_config(write(tmp_path, '[style]\ndefault = "gaejosik"\n')).style_default == "gaejosik"
     assert load_config(write(tmp_path, '[style]\ndefault = "banmal"\n')).style_default == "handa"
 
 
