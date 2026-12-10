@@ -1,0 +1,2755 @@
+{
+ "sources_sha1": "0cd3f89e46eb17a5bafdaae98457802cdbde298b",
+ "classifier": {
+  "hangul_lint": "0.1.0",
+  "segment_sha1": "8bcb0e90d43e",
+  "banmal": "(?:(?:었|았|했|됐|였|겠)어|(?:거|건|게|이)야|잖아|거든|는데|던데|더라|구나|(?:하|되|있|없|맞|좋|않|겠)지|해|돼|봐|줘|네|냐)$"
+ },
+ "fetched": "2026-12-11",
+ "robots": {
+  "tech.kakao.com": {
+   "url": "https://tech.kakao.com/robots.txt",
+   "status": 200,
+   "crawl_delay": null
+  },
+  "yozm.wishket.com": {
+   "url": "https://yozm.wishket.com/robots.txt",
+   "status": 200,
+   "crawl_delay": 5
+  },
+  "news.hada.io": {
+   "url": "https://news.hada.io/robots.txt",
+   "status": 200,
+   "crawl_delay": null
+  },
+  "toss.tech": {
+   "url": "https://toss.tech/robots.txt",
+   "status": 404,
+   "crawl_delay": null
+  },
+  "techblog.woowahan.com": {
+   "url": "https://techblog.woowahan.com/robots.txt",
+   "status": 200,
+   "crawl_delay": null
+  },
+  "api.github.com": {
+   "url": "https://api.github.com/robots.txt",
+   "status": 404,
+   "crawl_delay": null
+  },
+  "www.clien.net": {
+   "url": "https://www.clien.net/robots.txt",
+   "status": 200,
+   "crawl_delay": null
+  },
+  "raw.githubusercontent.com": {
+   "url": "https://raw.githubusercontent.com/robots.txt",
+   "status": 404,
+   "crawl_delay": null
+  },
+  "bbs.ruliweb.com": {
+   "url": "https://bbs.ruliweb.com/robots.txt",
+   "status": 200,
+   "crawl_delay": null
+  },
+  "gall.dcinside.com": {
+   "url": "https://gall.dcinside.com/robots.txt",
+   "status": 200,
+   "crawl_delay": null
+  }
+ },
+ "sources": {
+  "readme": {
+   "items": [
+    {
+     "url": "https://raw.githubusercontent.com/ssut/py-hanspell/027a9535da8cc46ea9b55efbff58abbaab42158c/README.md",
+     "sha256": "c2e110c3c73b60e83ef419e5e9ab19a145a4947717424984bbacfebac6eae8e4",
+     "counts": {
+      "HAPSYO": 13,
+      "FRAGMENT": 3,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/9beach/hanspell/c93301ffb43c331742cdaac85d5f3f46151ea6ac/README.md",
+     "sha256": "9a931a56409e5911ac1cfd6ebb530fe471f01228c25465af0798dd42fce149f7",
+     "counts": {
+      "HAPSYO": 25,
+      "SEYO": 3,
+      "HANDA": 3
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/kakao/khaiii/b104189eaf7e598b7b0acf753e8130ec5bff7a5b/README.md",
+     "sha256": "fa9342f98e7996be88dd3efc9abd4ae48bf28f8fa3c8fa90b107ca029680a4de",
+     "counts": {
+      "HAPSYO": 48
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/bab2min/Kiwi/98ea489f3181701db61f5bfd57e390f4560cb944/README.md",
+     "sha256": "c4edbd5ee84a967a5c53b2d2731644714569c86d7bd76a386c3bb7e0371bb313",
+     "counts": {
+      "HAPSYO": 41,
+      "SEYO": 4,
+      "FRAGMENT": 43,
+      "NOUNSTOP": 5,
+      "NOMINAL": 1
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/e-/Hangul.js/631b58f6bdf99b93c726c57207ee3ee5f9e1b638/README.md",
+     "sha256": "6759f0afd01b2beceea44e052d859daf2457d1f9c2d6cd23183c8ba63ca40bdb",
+     "counts": {
+      "HAPSYO": 52,
+      "SEYO": 2
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/bluedisk/hangul-toolkit/291adf291dfffc273e7aa37ed844e2e170ee7e3c/README.md",
+     "sha256": "24941e4d5a9a039ab43fb9bbda88194fef943340f21b4a74d38ec4cd95df2295",
+     "counts": {
+      "HAPSYO": 3,
+      "FRAGMENT": 8,
+      "NOMINAL": 1,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/naver/d2codingfont/72d7ad1a5cfa09d9602c482e86f37f4b2f06669a/README.md",
+     "sha256": "2dd19ffa24513497ea4f8c5c295c452328a476f69e736883d019a404176f28b8",
+     "counts": {
+      "HAPSYO": 13,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/koalanlp/koalanlp/dfb627ff54456528fe53e70f60e74fc692f1fefc/README.md",
+     "sha256": "d0e7e85f0739338f91dbd53ab0df7d1878a61803e49b19be16f95bac03048b9d",
+     "counts": {
+      "HAPSYO": 45,
+      "SEYO": 6,
+      "NOMINAL": 2,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/spoqa/spoqa-han-sans/4985b68e3b37965035d776d5f4b76697693291b8/README.md",
+     "sha256": "c074a6e9491f6db9cf494161f43c278056a15a36d74d11c9df3fbf780685b76a",
+     "counts": {
+      "HAPSYO": 8,
+      "SEYO": 2
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/jojoldu/junior-recruit-scheduler/3bfb9c94e95715ae7db0b7e832fc707276f5cfe6/README.md",
+     "sha256": "f7f8e097d46d07bf2f0584b385cf0900ae720a22a9680205b4678f785011eb59",
+     "counts": {
+      "FRAGMENT": 8,
+      "HAPSYO": 36,
+      "SEYO": 3,
+      "NOUNSTOP": 2,
+      "HAEYO": 1,
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/JaeYeopHan/Interview_Question_for_Beginner/30ed064acbec5936375ca6c4dc00fb71c7be869b/README.md",
+     "sha256": "abb6897edb0b51ebed582e8b0ee1358a280e69a44cf34772300dcb09d14a2b09",
+     "counts": {
+      "HAPSYO": 19,
+      "SEYO": 1,
+      "QUESTION": 8,
+      "FRAGMENT": 66
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/naver/fe-news/9723d535c7c7029dbdc4d01b7faaeb46ba431493/README.md",
+     "sha256": "c3c3d7ae50433cd33606361600ec9d90dfcd082447a99008802dcf36b4ccc372",
+     "counts": {
+      "HAPSYO": 6,
+      "FRAGMENT": 5
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/SKTBrain/KoBERT/a82d428c26988ff40c03309038dba813fb83b92e/README.md",
+     "sha256": "a71ea4c80337d03aa038fcb2d098728e4c683740123c15d342d34e63b27f6f24",
+     "counts": {
+      "FRAGMENT": 7,
+      "SEYO": 2,
+      "HANDA": 1,
+      "HAPSYO": 5
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/monologg/KoELECTRA/8c0db734d27ef0c9c1903cebbb4b68b6577e36d2/README.md",
+     "sha256": "f4a5111b330b00d0a58459b0d2cd7d61e274d0a4c6886af0c6f13237a05c5940",
+     "counts": {
+      "HAPSYO": 27,
+      "FRAGMENT": 5,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://raw.githubusercontent.com/kiyoungkim1/LMkor/d571b47e4f00c121e5b4349b41ef9a8b5dbd1ab9/README.md",
+     "sha256": "b444aea62c1eca1661f2b679ab66729a2f421f3289afaf25bdd701f0769b0cdc",
+     "counts": {
+      "HAPSYO": 26,
+      "FRAGMENT": 3,
+      "SEYO": 1
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [
+    {
+     "url": "https://raw.githubusercontent.com/gyoogle/tech-interview-for-developer/e2ed624672e2ce2338904a27195ba96f211c054e/README.md",
+     "status": "short"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/sarojaba/awesome-devblog/1106089ee274c0846e422e45031cc9b48a289591/README.md",
+     "status": "short"
+    }
+   ],
+   "status": null,
+   "list_status": null
+  },
+  "woowahan": {
+   "items": [
+    {
+     "url": "https://techblog.woowahan.com/29098/",
+     "sha256": "38e3ed55d0d1f58c8525a25098588d9fb6e42cf8cb3f70511458c0bff95b0a71",
+     "counts": {
+      "HAPSYO": 60,
+      "NOUNSTOP": 3,
+      "QUESTION": 6,
+      "FRAGMENT": 6,
+      "HANDA": 1,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/28592/",
+     "sha256": "26f84657b5693efd1ff30d9db4fb84ee9444e40a5d4807f2d6f8f97281b41276",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 107,
+      "HAEYO": 2,
+      "NOUNSTOP": 5,
+      "QUESTION": 6,
+      "FRAGMENT": 5
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/29042/",
+     "sha256": "d5e274b11fc2b33b5b0b6a3270e896b4579cffb0cda076d46fec71f60d2d8d8e",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 2,
+      "FRAGMENT": 4,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/28843/",
+     "sha256": "5fb28e3fadd8b521f216d821edfd3620a2848a3500b25f2aab792bbb9ccdedfd",
+     "counts": {
+      "HAPSYO": 150,
+      "QUESTION": 5,
+      "FRAGMENT": 2,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/28663/",
+     "sha256": "10cbc1da4d8516a797ff68117ccd6dd9d6357c517261f4910b6f4df34c76cd3a",
+     "counts": {
+      "HAPSYO": 237,
+      "QUESTION": 10,
+      "SEYO": 2,
+      "FRAGMENT": 17,
+      "BANMAL": 1,
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/28696/",
+     "sha256": "60e5f8bd1e24fdfe042bcc05f9a10f37cae2258920a001c64bd14723dc4e9caf",
+     "counts": {
+      "HAPSYO": 179,
+      "QUESTION": 2,
+      "HANDA": 12,
+      "FRAGMENT": 11,
+      "SEYO": 3,
+      "NOMINAL": 1,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/28589/",
+     "sha256": "71330cdad885539d9562b1d9584be8700d2a830c6b726b6b6e777eb386d04cd2",
+     "counts": {
+      "NOUNSTOP": 2,
+      "QUESTION": 5,
+      "HAEYO": 261,
+      "HAPSYO": 4,
+      "FRAGMENT": 15,
+      "BANMAL": 1,
+      "HANDA": 2,
+      "NOMINAL": 3,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/28276/",
+     "sha256": "9d6647d953f8f895390949242f634cd53200ba5fd09a091d562371e6b38b5282",
+     "counts": {
+      "HAPSYO": 178,
+      "FRAGMENT": 1,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/28538/",
+     "sha256": "5736a702241c2dcf8a93cdae15581cec887958eafb6011d22cddf9793818a592",
+     "counts": {
+      "HAPSYO": 299,
+      "NOUNSTOP": 2,
+      "HAEYO": 2,
+      "SEYO": 8
+     }
+    },
+    {
+     "url": "https://techblog.woowahan.com/28524/",
+     "sha256": "6f0db9fb5b5ff4eb5cb900e0e34789dd153aacae0ee4281b7cdbbebe8b0e3f24",
+     "counts": {
+      "HAPSYO": 255,
+      "HAEYO": 18,
+      "NOUNSTOP": 9,
+      "HANDA": 8,
+      "QUESTION": 13,
+      "FRAGMENT": 2,
+      "SEYO": 1
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [],
+   "status": null,
+   "list_status": 200
+  },
+  "toss": {
+   "items": [
+    {
+     "url": "https://toss.tech/article/challenge2026",
+     "sha256": "dd68d798c6c7d6b6c85f0503551fd3bcd69b1fc78abfb012913ad8954cc19fb0",
+     "counts": {
+      "HAEYO": 66,
+      "QUESTION": 5,
+      "SEYO": 4
+     }
+    },
+    {
+     "url": "https://toss.tech/article/terms",
+     "sha256": "961b253e95d645c25a545d98f109563500d7ca6d3005bc3ab4b9af3cb47fedae",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 1,
+      "HAEYO": 107,
+      "QUESTION": 7
+     }
+    },
+    {
+     "url": "https://toss.tech/article/loan_review",
+     "sha256": "e515c9f525bead5be2cc97097eb27543dc93f49120862c861ebe0bf2b158312a",
+     "counts": {
+      "SEYO": 4,
+      "HAPSYO": 2,
+      "HAEYO": 101,
+      "QUESTION": 1,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "https://toss.tech/article/multi-task-learning-in-finance",
+     "sha256": "d37c8f23d546916b7aa2b7229458bc57f0c0067b765cccf6c07b78a62acd6a27",
+     "counts": {
+      "HAPSYO": 124,
+      "HAEYO": 38,
+      "NOMINAL": 2,
+      "HANDA": 1
+     }
+    },
+    {
+     "url": "https://toss.tech/article/bankbook_graphic",
+     "sha256": "adea760846d925bb141e333935cc1e74743d9d6f98599763182ac7e2737c3b4b",
+     "counts": {
+      "SEYO": 4,
+      "HAPSYO": 32,
+      "HAEYO": 77,
+      "QUESTION": 4,
+      "HANDA": 4,
+      "FRAGMENT": 3
+     }
+    },
+    {
+     "url": "https://toss.tech/article/new20-timeline-hub",
+     "sha256": "4bb017329a804476972d7f2ed2dae5b897a2dc42491174fb2b5439ec055be82c",
+     "counts": {
+      "HAPSYO": 76,
+      "HAEYO": 15,
+      "QUESTION": 5,
+      "FRAGMENT": 4
+     }
+    },
+    {
+     "url": "https://toss.tech/article/targeting-model-automation",
+     "sha256": "3eb335756ac06d7cca06f7118911523ffdb2fcf465f6f868dca12d566cc1cc72",
+     "counts": {
+      "HAEYO": 113,
+      "HAPSYO": 55,
+      "NOMINAL": 1,
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://toss.tech/article/training-serving-skew",
+     "sha256": "9550454e4cf750dc57abdd56d9e9d9048321f220b51f368abc5a4d263df8d96f",
+     "counts": {
+      "SEYO": 2,
+      "HAPSYO": 1,
+      "HAEYO": 132
+     }
+    },
+    {
+     "url": "https://toss.tech/article/agent-platform-foundation",
+     "sha256": "55b092cf3cb31bdff833ddc2d52841689ba1db9034b62450fd0c3a8153a08c2d",
+     "counts": {
+      "BANMAL": 1,
+      "HAPSYO": 154,
+      "HAEYO": 8,
+      "FRAGMENT": 13,
+      "SEYO": 1,
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://toss.tech/article/taste",
+     "sha256": "c4539097ce6a579ea5dc15892fd7c3a4058ed578da4c41f3e9ba0f6db2bd8895",
+     "counts": {
+      "NOUNSTOP": 1,
+      "HAPSYO": 131,
+      "QUESTION": 6,
+      "HAEYO": 1
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [],
+   "status": null,
+   "list_status": 200
+  },
+  "yozm": {
+   "items": [
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4086",
+     "sha256": "dcad384f5c9c6aede67e3e71fe72a2e709119ee94ad550b6fb5ca49a403fc1fe",
+     "counts": {
+      "HAPSYO": 64,
+      "HAEYO": 98,
+      "NOUNSTOP": 1,
+      "QUESTION": 2
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4080",
+     "sha256": "a36988230508fa28a67bb30516e2fabe595005030ad0703d2515dad98a47df45",
+     "counts": {
+      "HAPSYO": 75,
+      "FRAGMENT": 1,
+      "QUESTION": 6
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4079",
+     "sha256": "d1fda7b166c0277a3720318458c6ecbc9100e2b4b8276bc1613427b909adcb6d",
+     "counts": {
+      "HAPSYO": 107,
+      "HAEYO": 104,
+      "QUESTION": 1,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4078",
+     "sha256": "a6da6d548c8f03dbefc40ebf02e61cdd8a6ac757e86557be5c3fab0429856272",
+     "counts": {
+      "HAPSYO": 142,
+      "QUESTION": 1,
+      "HAEYO": 20,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4077",
+     "sha256": "08d01729496a0c50a520d6a8496bf9f1cf6d280411a3ac21672d8aafe58d2eda",
+     "counts": {
+      "HAPSYO": 105,
+      "HAEYO": 3,
+      "SEYO": 2,
+      "FRAGMENT": 9,
+      "HANDA": 1
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4076",
+     "sha256": "f3cf926479a18a224acbba5a8fffcd73ca6157f074a0d1896ca84235a87a0d98",
+     "counts": {
+      "HAEYO": 8,
+      "HAPSYO": 39,
+      "QUESTION": 2,
+      "FRAGMENT": 5,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4075",
+     "sha256": "62a5c846077d9b3efb22f3f7c699d134b21beebe5c4e63675aa5a94d8e056aec",
+     "counts": {
+      "HAPSYO": 96,
+      "QUESTION": 1,
+      "HAEYO": 9,
+      "HANDA": 2
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4074",
+     "sha256": "0f87357a4787d4bffbaf8965291a5976a2cb353eaf749a8bf3a9b064499f374e",
+     "counts": {
+      "HAPSYO": 77,
+      "QUESTION": 2,
+      "HAEYO": 14,
+      "FRAGMENT": 3,
+      "NOUNSTOP": 2,
+      "SEYO": 2
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4073",
+     "sha256": "c5e22a0333b0b8c7ceb8833995a2dd24386b5e5db5d03c1863d65762cbb3066e",
+     "counts": {
+      "HAPSYO": 117,
+      "QUESTION": 3,
+      "HAEYO": 17,
+      "FRAGMENT": 2,
+      "NOUNSTOP": 1,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://yozm.wishket.com/magazine/detail/4072",
+     "sha256": "1a62f6beec5a587c1fa888bd4f3f02e9ff9c9294d47b1d4ef0a26d67c02af5fa",
+     "counts": {
+      "HAPSYO": 115,
+      "HAEYO": 3,
+      "QUESTION": 1,
+      "NOUNSTOP": 4,
+      "FRAGMENT": 9
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [],
+   "status": null,
+   "list_status": 200
+  },
+  "kakao": {
+   "items": [
+    {
+     "url": "https://tech.kakao.com/posts/852",
+     "sha256": "3458f0e4d75a0b7efdcb8ce163c88da4d0d3b48ef3b8a229ffc545a9e8ae9539",
+     "counts": {
+      "HAPSYO": 78
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/851",
+     "sha256": "cad01ddf37acdf78313cf32ff557004d2e78df3b8c96567022b4d92663c632b0",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 152,
+      "NOUNSTOP": 7,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/850",
+     "sha256": "2aa28b0204ab1e7b6c6ae5000eb59b77b26f8f4c8e27a68cb4917fd1df038bc3",
+     "counts": {
+      "HAPSYO": 30,
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/848",
+     "sha256": "4a19a6e344034f8c0ee116327c97cbf680976511f7bdd969c90ed4a8d42ff899",
+     "counts": {
+      "NOUNSTOP": 6,
+      "HAPSYO": 344,
+      "HANDA": 1
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/849",
+     "sha256": "14a9139afc5b00fafbee4ebd5c2f6d81b3da95cf8f45adccb4e63f8f8218f261",
+     "counts": {
+      "HAPSYO": 25,
+      "SEYO": 1,
+      "NOUNSTOP": 1,
+      "FRAGMENT": 5,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/847",
+     "sha256": "730f4a2e0dd78e759e731ded89c1f9436ec883e813f6f1e03a47dbe5b6fb10fa",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 186,
+      "HAEYO": 18,
+      "QUESTION": 14,
+      "NOUNSTOP": 2,
+      "FRAGMENT": 3
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/846",
+     "sha256": "23bae4076cb552ebb1ad885ffc5c4c128e8065359bb73ccda1ee0861b7d5b354",
+     "counts": {
+      "HAPSYO": 81,
+      "NOUNSTOP": 2,
+      "HAEYO": 1,
+      "SEYO": 1,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/845",
+     "sha256": "16b1185733842103c1cacc29763b19eb85249f526eba300a1ecfa5f2d2c8d388",
+     "counts": {
+      "HAPSYO": 207,
+      "FRAGMENT": 1,
+      "QUESTION": 2
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/844",
+     "sha256": "83cd011bf39a27ef7813cd0ba055fdfb38b37872d45e940e15ea20f9329516f7",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 25,
+      "FRAGMENT": 2,
+      "NOMINAL": 1
+     }
+    },
+    {
+     "url": "https://tech.kakao.com/posts/843",
+     "sha256": "c4c18b8a32419954012cf570230080e1aff4b1b8685079d8a5cd4c6d0d1ca78b",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 4,
+      "HAEYO": 79,
+      "QUESTION": 1
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [],
+   "status": null,
+   "list_status": 200
+  },
+  "k8s-ko": {
+   "items": [
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/cluster-administration/logging.md",
+     "sha256": "5e963be1fba4342f339568e11b1277098761f3a8c07439518074770d1b5376b7",
+     "counts": {
+      "HANDA": 124,
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/services-networking/_index.md",
+     "sha256": "40ed828e0925bd80a9cebd02597faa2f21a111810f1e5135f7d55574a8e0ec3c",
+     "counts": {
+      "HANDA": 32,
+      "FRAGMENT": 5
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/overview/working-with-objects/object-management.md",
+     "sha256": "201161139ede0e967298e785c97c9872318456d1d64deab78d7f606fd3c2005b",
+     "counts": {
+      "HANDA": 55
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/security/secrets-good-practices.md",
+     "sha256": "b7b6dd58f79d9f171d11a36b2fdc467c33aa4e8616c9f22edd5f31f2657a4ca9",
+     "counts": {
+      "HANDA": 32,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/workloads/pods/init-containers.md",
+     "sha256": "490725f991f463ee3cc23bc13cfdfc00d117dea2a9c4c4d3992d515cada25fea",
+     "counts": {
+      "HANDA": 102,
+      "NOUNSTOP": 6,
+      "FRAGMENT": 5
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/policy/_index.md",
+     "sha256": "1272e8124bc6af7e5afec9802f8d538923bd57e4e6e039e8cc7448bb24db2004",
+     "counts": {
+      "HANDA": 26
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/tasks/configure-pod-container/translate-compose-kubernetes.md",
+     "sha256": "57d52b249d7cc23109ad13a3001799b6716ed137d277e34907694802bf683559",
+     "counts": {
+      "QUESTION": 1,
+      "HANDA": 70,
+      "NOUNSTOP": 1,
+      "FRAGMENT": 3
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/configuration/secret.md",
+     "sha256": "b75d4225f45c543690cb1ee59585f0f96e73c8abefb5b1b83359b5fdef1478b6",
+     "counts": {
+      "HANDA": 218,
+      "FRAGMENT": 6,
+      "NOUNSTOP": 10
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/services-networking/dns-pod-service.md",
+     "sha256": "d60278a4dee3fc6cae3bbfe5425daa9671309a7d0bba482b1075d0d61ffdc8f9",
+     "counts": {
+      "HANDA": 112,
+      "QUESTION": 1,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/overview/kubectl.md",
+     "sha256": "f26a7e6d4182991c08fda196586959eb49fcd1e4d50ce594c0a3162894a31aed",
+     "counts": {
+      "HANDA": 39
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/security/rbac-good-practices.md",
+     "sha256": "478180b1b978a89c7ce52f4172a4701c570500d3ee63050693232e6ef0094925",
+     "counts": {
+      "HANDA": 74,
+      "FRAGMENT": 1,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/containers/runtime-class.md",
+     "sha256": "becd6c56ba82b8f8b20b28dba8c7e6647e6b3507b19e6c3dfa743f1ce279e562",
+     "counts": {
+      "HANDA": 45,
+      "NOUNSTOP": 2,
+      "FRAGMENT": 1
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/windows/user-guide.md",
+     "sha256": "a3691ca39cbd77406484ca922f9354dc165fa444c4652dbdc95be6f909a282fb",
+     "counts": {
+      "HANDA": 71
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/extend-kubernetes/operator.md",
+     "sha256": "408e2bfb44b6b0daae837cdeb646bd55fee4b33820d912d5c4168b9f8f26c4ec",
+     "counts": {
+      "HANDA": 31,
+      "FRAGMENT": 14,
+      "QUESTION": 1,
+      "NOUNSTOP": 4
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/security/service-accounts.md",
+     "sha256": "769ff6cbcc920babc8de358fd3e51b3c66664b6558a3551c596e69591465a88a",
+     "counts": {
+      "HANDA": 105,
+      "NOUNSTOP": 9,
+      "FRAGMENT": 3
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/services-networking/service-topology.md",
+     "sha256": "f85a5efa5c5dc9b69dc23cee43d994676f893dff78d3d27e6c908ad1f3bc3466",
+     "counts": {
+      "HANDA": 38,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/policy/node-resource-managers.md",
+     "sha256": "52aad9d861b9f76ef25322107551765a335788b0592571ceeac2b38c384093b9",
+     "counts": {
+      "HANDA": 4
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/cluster-administration/coordinated-leader-election.md",
+     "sha256": "32e61c647d64857080f5608aa1ef1cfdf5ed189f9460966edad6fa1849250d1e",
+     "counts": {
+      "HANDA": 7
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/policy/limit-range.md",
+     "sha256": "14ba30ebf9d02198cd6701bbf2f8438f3410cdf72399a8bea07820d0ada5ffdf",
+     "counts": {
+      "HANDA": 41
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+     "sha256": "dd237d389d0cc1ee63bc8a318eef5384bee8327f0be42d2ad32b0e3441ba1390",
+     "counts": {
+      "HANDA": 23,
+      "FRAGMENT": 4
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/tasks/configure-pod-container/assign-pods-nodes.md",
+     "sha256": "e502f30a306afbfadf10b29911b77674a1b91ff5bf473d538aa7ae4c2004f7ce",
+     "counts": {
+      "HANDA": 15,
+      "FRAGMENT": 1,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/storage/storage-classes.md",
+     "sha256": "23523891ec1e8baf70372b1589038a8468a2e32f8806e35efa91d61d8e7460ef",
+     "counts": {
+      "HANDA": 145,
+      "FRAGMENT": 20,
+      "NOUNSTOP": 21
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/cluster-administration/node-autoscaling.md",
+     "sha256": "87184234727e3d91819d9fd69bb6b83ea50f75480e80d64af1275cdd2569e1bf",
+     "counts": {
+      "HANDA": 93,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/configuration/manage-resources-containers.md",
+     "sha256": "13615d1bc7e65145699dff5a2a99400f7376ba2e2952b0562d459260c99e0c5f",
+     "counts": {
+      "HANDA": 233,
+      "FRAGMENT": 5
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/workloads/pods/sidecar-containers.md",
+     "sha256": "8c2307b4740928cd950867543f4081904dd6c8b505750a1c9ce108b0f2696b3c",
+     "counts": {
+      "HANDA": 56,
+      "FRAGMENT": 7
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/architecture/self-healing.md",
+     "sha256": "0c77da498e8baa4d81a865fd16fadc75db040e4edfda9b696bb3f1cceffed488",
+     "counts": {
+      "HANDA": 14,
+      "FRAGMENT": 3,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/tasks/configure-pod-container/pull-image-private-registry.md",
+     "sha256": "1fc628b4694c1ae2f325065e34856a9b4c2fcb4d5be25ac6d12600e002ac447e",
+     "counts": {
+      "HANDA": 49,
+      "FRAGMENT": 3,
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/cluster-administration/kube-state-metrics.md",
+     "sha256": "f9c7d5da218fdf237b906592c8d5ccb3650f22e5ea83aad05e2a2cdad41cdc53",
+     "counts": {
+      "HANDA": 10
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/storage/ephemeral-storage.md",
+     "sha256": "201d0f0bba73b6e71f973d2f2f19885e5a06f4ee399591aa455b871400560e01",
+     "counts": {
+      "HANDA": 94,
+      "FRAGMENT": 4
+     }
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/scheduling-eviction/resource-bin-packing.md",
+     "sha256": "d86f03bc821e56afd5de66bb9fd8f06dde5763e632fc5badb48c43b98a66a96b",
+     "counts": {
+      "HANDA": 32
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/concepts/resource-management/_index.md",
+     "status": "short"
+    },
+    {
+     "url": "eval/corpus/k8s-ko/content/ko/docs/tasks/configure-pod-container/_index.md",
+     "status": "short"
+    }
+   ],
+   "status": null,
+   "list_status": null
+  },
+  "rfp-original": {
+   "items": [
+    {
+     "url": "eval/case-study-rfp/original/requirements-original.md",
+     "sha256": "04e07496dd1887cbf9a9bc4b9a43c44822da72113e7faad661f0c88200de57d2",
+     "counts": {
+      "FRAGMENT": 108,
+      "NOMINAL": 20,
+      "HANDA": 4
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [],
+   "status": null,
+   "list_status": null
+  },
+  "geeknews-plus": {
+   "items": [
+    {
+     "url": "https://news.hada.io/topic?id=38753",
+     "sha256": "635b44cf8c948d04fbe4b2ce348c4ae2686eaa05925e11689ed4f9591fb85f4f",
+     "counts": {
+      "NOMINAL": 19
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38752",
+     "sha256": "688a0037437bc73319d469a75e9e9914f8c79d57d8c3c32bf49a3c77a7c4f1d5",
+     "counts": {
+      "NOMINAL": 21,
+      "FRAGMENT": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38751",
+     "sha256": "9bee31aa0e5901708e5d65dfa1206c1fc4a788e1c17d1265da131fcaa119014b",
+     "counts": {
+      "NOMINAL": 33,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38667",
+     "sha256": "4d8bdf9848532f9df68176a052b6da30dcf759a0fa42032ea7eaa10c3d1341ae",
+     "counts": {
+      "FRAGMENT": 25,
+      "NOMINAL": 96,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38749",
+     "sha256": "f37dc247c960a86f22a48e2bb6bdf0bf54f46cacee40896d56f252650f6217b5",
+     "counts": {
+      "FRAGMENT": 3,
+      "NOMINAL": 52
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38567",
+     "sha256": "47bc5b9a05583086817fa9e7b1450411aebaae2e6998e9db744a71af2ff6e2ee",
+     "counts": {
+      "FRAGMENT": 3,
+      "QUESTION": 1,
+      "NOUNSTOP": 2,
+      "NOMINAL": 21
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38653",
+     "sha256": "c017cabc4e71b78b4271ae0476116446d165fc6e5ae8734a450cdf5598dd71de",
+     "counts": {
+      "NOMINAL": 56,
+      "FRAGMENT": 5,
+      "QUESTION": 7
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38679",
+     "sha256": "c5c7077b6ccb4febb8fcffe38c0d13ab775132523039d0f501bea2d6b1a5834d",
+     "counts": {
+      "NOMINAL": 51,
+      "FRAGMENT": 5
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38746",
+     "sha256": "ad2719a27267405ef7a609a1be7deeaabb7cbd32510cbac1f7b8d6a53389a7b1",
+     "counts": {
+      "NOMINAL": 21
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38745",
+     "sha256": "56dc1b75474da1cfc52f1b69138d108e694b0b516318e75c7d930cdfb9573482",
+     "counts": {
+      "NOMINAL": 82,
+      "FRAGMENT": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38628",
+     "sha256": "48fe77b4948d6aeaec0c739fce08f705a7377794e6fa9a3182d02993141bd332",
+     "counts": {
+      "NOMINAL": 42,
+      "FRAGMENT": 4
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38692",
+     "sha256": "b1a42313e25a2d7c45112d5eb9f2c3ad187d4c19d28c883d023362f03a6a47af",
+     "counts": {
+      "NOMINAL": 111,
+      "FRAGMENT": 6,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38669",
+     "sha256": "463498a99d2708d5fa6f6a2be697bcf36c841b2dd21fca97d3ac0c6ec6c334d8",
+     "counts": {
+      "QUESTION": 1,
+      "NOMINAL": 17,
+      "FRAGMENT": 12
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38744",
+     "sha256": "55f84888654a2102c3c62cbd93f042b4cb7104923f1e7df649c03468578f145b",
+     "counts": {
+      "FRAGMENT": 11,
+      "NOMINAL": 54
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38742",
+     "sha256": "4f91840b9d20cc0c0471c0d5162735589b00d2c92df4085ef9b3aa9d19399c6d",
+     "counts": {
+      "NOUNSTOP": 2,
+      "NOMINAL": 33,
+      "FRAGMENT": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38665",
+     "sha256": "966b46235c6802533d057c272da58b0f77c0868cd802aefd4dbdec5366aa63cd",
+     "counts": {
+      "NOMINAL": 38,
+      "NOUNSTOP": 3,
+      "FRAGMENT": 6
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38618",
+     "sha256": "9be4349b79beaa3f6996f7ce1c74e0031e4a561e60b3252c2f11b56a5dd728fb",
+     "counts": {
+      "NOMINAL": 7,
+      "NOUNSTOP": 10,
+      "FRAGMENT": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38739",
+     "sha256": "150190ffb8434fa5a9e7f3cb8f00a3c13c9dbe4c773d9ca2f51fa8c350eeb6f6",
+     "counts": {
+      "NOMINAL": 103,
+      "NOUNSTOP": 3,
+      "FRAGMENT": 15
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38637",
+     "sha256": "4c10fe18ba533ecf6592116c9baaebd6d4820d5e38063fc0fcfdbc30bfbcaf0a",
+     "counts": {
+      "NOMINAL": 65,
+      "FRAGMENT": 7,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38737",
+     "sha256": "d8ad358bf007526987cdb14dd930a5718c9b13c70dbcc60f44ed08633f761a85",
+     "counts": {
+      "NOMINAL": 50,
+      "FRAGMENT": 2
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [],
+   "status": null,
+   "list_status": [
+    200
+   ]
+  },
+  "geeknews-show-ask": {
+   "items": [
+    {
+     "url": "https://news.hada.io/topic?id=38734",
+     "sha256": "22271889b4930f87fac398844540a0a410b6c19c0d4ce66cb6b0e26115c3b685",
+     "counts": {
+      "QUESTION": 1,
+      "HAPSYO": 4,
+      "HAEYO": 2,
+      "NOUNSTOP": 3,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38736",
+     "sha256": "c74a9676bc6fb1f170337837fd7d2e142d5565b061b59e8cdae49a9fb97de0b9",
+     "counts": {
+      "HAPSYO": 2,
+      "HAEYO": 3,
+      "SEYO": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38748",
+     "sha256": "8f231d4e2a9d88071f39e5ea3b5f9e38c8347028c6e2dc3560604a1ce0830ce1",
+     "counts": {
+      "HAPSYO": 8,
+      "NOUNSTOP": 9
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38747",
+     "sha256": "becc545d63a239f29f9712789d546d33b46fda7e795ebae86269e1ea8264bae7",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 14,
+      "NOUNSTOP": 9
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38578",
+     "sha256": "94c20ec6f105e282aa5bb13f9498fb7d535e4b7505b082b316163a885ae0eb1c",
+     "counts": {
+      "HAPSYO": 22,
+      "NOUNSTOP": 17
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38718",
+     "sha256": "345da99f5c1f9437d77acd6ed8155439b6c47a672f50d0492bab240617fa08cb",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 10,
+      "NOUNSTOP": 3,
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38493",
+     "sha256": "f67828d584597c7456863c0bb8bb0fcaa9c2e40d704903c4bae670606660374a",
+     "counts": {
+      "HAPSYO": 15
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38732",
+     "sha256": "860127d404aeb15e48a9544c9b0fa968e51af09af70a52a33070cce09dfcfa11",
+     "counts": {
+      "HAPSYO": 6,
+      "HAEYO": 1,
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38730",
+     "sha256": "796e8508f2afb8b55bad8815dd17ea3240304d67f61b1a7ddf7b378169628700",
+     "counts": {
+      "HAPSYO": 4,
+      "NOUNSTOP": 6,
+      "NOMINAL": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38729",
+     "sha256": "bef0f65dd99ee77c6437b538b1aa0460bd1ebb7f41d81e1965c472147af025b2",
+     "counts": {
+      "HAPSYO": 16,
+      "HAEYO": 1,
+      "NOUNSTOP": 6
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38651",
+     "sha256": "7dfc5213c8e1a20318259a838787cbc6fa7838458b6068f18d6c935affbf2cf7",
+     "counts": {
+      "HAPSYO": 3,
+      "HAEYO": 2,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38241",
+     "sha256": "83068f60c3acc98b038edcbc89bd1ec6a3ed3ed755b682a37a4886fdd37ed21a",
+     "counts": {
+      "HAPSYO": 13,
+      "NOUNSTOP": 3,
+      "QUESTION": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=37821",
+     "sha256": "4645f0b98255da2a59b8b70afcae9470b63c360622be1fa7e3c6342f34922425",
+     "counts": {
+      "HAEYO": 6,
+      "QUESTION": 2,
+      "HAPSYO": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38213",
+     "sha256": "10d31bf644f6b8cb3c8629808e854c5f06d73f101c4b32eb1469f6ead3e97522",
+     "counts": {
+      "HAPSYO": 2,
+      "HAEYO": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=37623",
+     "sha256": "121e33403c0d0571acfe10b34a8747aeaf63f9e596593a70a6eb366b92940999",
+     "counts": {
+      "HAPSYO": 7,
+      "HANDA": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=36986",
+     "sha256": "53b66494163374d6f3439de3df1aaf504836d6dbe9b3d0f37720ef3dcf20a559",
+     "counts": {
+      "HAPSYO": 5,
+      "HAEYO": 2,
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38069",
+     "sha256": "6237eb1fabbdc96209b8cfdc15d1bcd62c692db0a9d1254bce12eff1718d65bd",
+     "counts": {
+      "HAPSYO": 6,
+      "HANDA": 1,
+      "QUESTION": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=37023",
+     "sha256": "7a46fd4e0541fe8bc8b31985a2d62c0eff5fd925e26f0f95cb825d61a5fac8aa",
+     "counts": {
+      "HAPSYO": 9,
+      "NOMINAL": 1,
+      "NOUNSTOP": 2,
+      "QUESTION": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=36930",
+     "sha256": "08fd3e533d258810c7f05879dbf0fcfaf2315ffd5ddb0b3c43f5b79a33922c77",
+     "counts": {
+      "HAPSYO": 9,
+      "QUESTION": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=37805",
+     "sha256": "bd697cb9bc4d5a34f6fb56c8f57f3ce0eeba71d73bb9eb9ad80825da6cac71e7",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 1,
+      "QUESTION": 1
+     }
+    }
+   ],
+   "comments": [
+    {
+     "url": "https://news.hada.io/topic?id=38734",
+     "n": 1,
+     "sha256": "234f12b60392bc49d4b9f23dad45e3b6dd2653eacb386b837759a452583b6bef",
+     "counts": {
+      "HAEYO": 1,
+      "HAPSYO": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38578",
+     "n": 3,
+     "sha256": "73756c039a01ac0337c83795f1b6e2c3ee3923d4a67186b4eefa6719d703ae37",
+     "counts": {
+      "HAEYO": 3,
+      "HAPSYO": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38493",
+     "n": 11,
+     "sha256": "15298a0980c3e8889bd72bafa4d508c0a4fbe8aaf6f389114ad84e2b37ed6fb4",
+     "counts": {
+      "HAEYO": 5,
+      "HAPSYO": 8,
+      "HANDA": 1,
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38651",
+     "n": 14,
+     "sha256": "5cec09bdaa1f6df68419e0d37be96c5f1bdfd7747c247ac8d249de2963eb81ee",
+     "counts": {
+      "HAPSYO": 29,
+      "HAEYO": 15,
+      "NOUNSTOP": 13
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38241",
+     "n": 4,
+     "sha256": "a0628d1c91f0c69227b7744513d84bc9f23c064d0ce5d79078b528c39b7d86eb",
+     "counts": {
+      "HAEYO": 13,
+      "HAPSYO": 13,
+      "QUESTION": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=37821",
+     "n": 2,
+     "sha256": "75a0c0dd6a9de5d36c66a0c42b6e3c197f5cf84833c7892d37f386f30840b0bd",
+     "counts": {
+      "HAPSYO": 7,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38213",
+     "n": 4,
+     "sha256": "75d7dd63c709f5cf036561f5555cfc51f027706e3bc62b438032691bb534bbf1",
+     "counts": {
+      "QUESTION": 2,
+      "HAEYO": 10,
+      "NOUNSTOP": 1,
+      "HAPSYO": 4
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=37623",
+     "n": 2,
+     "sha256": "af1e1aa00ac3503b84683ae3ad5a12f12b2a3e139171004a8aabd99eeb7ec49f",
+     "counts": {
+      "HAPSYO": 12,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=36986",
+     "n": 12,
+     "sha256": "e72be88c5506837dfba66e09cc426e43e4b5d21ef00499e24ae5044e2afb88b7",
+     "counts": {
+      "HAPSYO": 11,
+      "HAEYO": 9,
+      "NOUNSTOP": 3,
+      "SEYO": 3,
+      "QUESTION": 6
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=38069",
+     "n": 4,
+     "sha256": "0cab16ed98aa6aaedb8ee38befd1e41105b46eefae43fc2f3a5482a05b5a0802",
+     "counts": {
+      "HAPSYO": 16,
+      "HAEYO": 1,
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=37023",
+     "n": 2,
+     "sha256": "f34932cf65854a7b2034c7a93f57b52379156180e8b9233a400934bedb67ae11",
+     "counts": {
+      "HAPSYO": 6,
+      "HAEYO": 4,
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=36930",
+     "n": 21,
+     "sha256": "be28456a81e202ce0445408224cf6ee8a3748bbf654dd6e74865aa09c1c87501",
+     "counts": {
+      "HAPSYO": 32,
+      "HAEYO": 14,
+      "QUESTION": 8,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "https://news.hada.io/topic?id=37805",
+     "n": 7,
+     "sha256": "3976ca9c5c97611c73a61c211942481197c74368bbc9dfff44ab19f4e0bae7f5",
+     "counts": {
+      "HAEYO": 5,
+      "HAPSYO": 9,
+      "NOUNSTOP": 2
+     }
+    }
+   ],
+   "tried": [],
+   "status": null,
+   "list_status": [
+    200,
+    200
+   ]
+  },
+  "clien-dev": {
+   "items": [
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19305695",
+     "sha256": "dd548ca98e3a623ca6d8fae1277e1fa56dc75853c0f7ef3872d57e82a4d5cf57",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 2
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19305497",
+     "sha256": "018f0cbba1d1083f596c1a16c9367a0b17eebe5d068ef1db7b2cde26e8ab5cf5",
+     "counts": {
+      "NOUNSTOP": 7,
+      "HAEYO": 3,
+      "HAPSYO": 3,
+      "QUESTION": 3
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19305127",
+     "sha256": "9dcb56f899a5ee3d677cfacd40e86c1a552624a678cfec7677eae5a3149b95de",
+     "counts": {
+      "HAPSYO": 7,
+      "NOUNSTOP": 3,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19304581",
+     "sha256": "f605d63ddbd0dd78b0bc6f1ed7c7d8e8c61c201fa7de83e6c27e57bfffd90afc",
+     "counts": {
+      "NOUNSTOP": 6,
+      "HAPSYO": 3,
+      "HAEYO": 1,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19304493",
+     "sha256": "f134a8e8f9263462ce3ddba8f3ced01c22862812eb9e0577557f9f597552a1de",
+     "counts": {
+      "HAEYO": 2,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19304486",
+     "sha256": "b7fd850cc0a245d8455a1f1752f4ca9899ea3a5a80e5b854f8c732d74110292c",
+     "counts": {
+      "SEYO": 2,
+      "HAEYO": 1,
+      "HAPSYO": 7,
+      "NOUNSTOP": 7
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19304309",
+     "sha256": "e99124c911fdc83a72df398a72967d1a01b02e7db61a796e01c3aa8b9b7d2d77",
+     "counts": {
+      "SEYO": 2,
+      "HAPSYO": 20,
+      "NOUNSTOP": 11
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19304299",
+     "sha256": "fc0769b0b8ad22418bee187b7a1078bff471bfa91d9916bd3bd41afcde223f54",
+     "counts": {
+      "SEYO": 2,
+      "HAPSYO": 29,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19303435",
+     "sha256": "f382d2e82be585479ed7bb24c3989cd9bc1b470dec5c61f56a8b186dd78c9a4b",
+     "counts": {
+      "HAPSYO": 22,
+      "NOUNSTOP": 9,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19303122",
+     "sha256": "5a9d63571593c75fef08e1b90f56bc71db678e4fce6bd05b3e3a7d75595e84d0",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 7,
+      "NOUNSTOP": 15
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19303040",
+     "sha256": "3f265193a1dc062cf8557ed11d087e9bd100764e4408f262623723c3f4ef7656",
+     "counts": {
+      "SEYO": 1,
+      "QUESTION": 1,
+      "HAPSYO": 7,
+      "HAEYO": 1,
+      "NOUNSTOP": 4
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302951",
+     "sha256": "4e23350d8d7e696f209b0db4fb28673e7db18bab3af3297d09914e17876be3fd",
+     "counts": {
+      "SEYO": 2,
+      "HAPSYO": 3,
+      "NOUNSTOP": 11,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302831",
+     "sha256": "8bada06db0947e299b3b083bbb7cb42c530f0e82c03894c35c6a02d1135d3c54",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 5,
+      "QUESTION": 1,
+      "HAEYO": 3,
+      "NOUNSTOP": 4
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302505",
+     "sha256": "337375d61c26b235393bb2628082c685fb3bd6e8ef235f005824079064d6c549",
+     "counts": {
+      "NOUNSTOP": 14,
+      "HAEYO": 26,
+      "HAPSYO": 3,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302398",
+     "sha256": "bf399c53f7405973aa864ee524d589de6a23ceb133c65b1dbf597c492cfdebe9",
+     "counts": {
+      "HAPSYO": 7
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302276",
+     "sha256": "3223260e8a6066a26db79eeab6473b7d98a52083fad8a02376e95784a8dc831c",
+     "counts": {
+      "HAPSYO": 14,
+      "HAEYO": 8,
+      "HANDA": 1,
+      "NOUNSTOP": 1,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302165",
+     "sha256": "6b7fb408e9b8f9cb5a6c2954a82f8159a661c48700e856a03ef6e87ebd352745",
+     "counts": {
+      "NOUNSTOP": 6,
+      "HAEYO": 12,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19301971",
+     "sha256": "36ed43006503ff5f884a87b24ea22181a149fc62062168db7a3ee6092f683436",
+     "counts": {
+      "HAPSYO": 9,
+      "HAEYO": 1,
+      "NOUNSTOP": 4
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19301667",
+     "sha256": "8564bee801e0e178a2f2ad0e261940f5414e23095920130dd1ab6a44d0c3b3ec",
+     "counts": {
+      "HAPSYO": 2,
+      "SEYO": 1,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19301585",
+     "sha256": "e78b98c280df81d9ce2b950693fe24dee2a98ef2c67e9f41ae7ff4dba1eb9046",
+     "counts": {
+      "HAPSYO": 6,
+      "NOUNSTOP": 1,
+      "HAEYO": 1,
+      "BANMAL": 1
+     }
+    }
+   ],
+   "comments": [
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19305695",
+     "n": 1,
+     "sha256": "98dbd065de45ab10fa06eb4a4510daf8c60ba1014080c26826c16f319737ac12",
+     "counts": {
+      "SEYO": 2,
+      "NOUNSTOP": 1,
+      "HAPSYO": 2
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19305497",
+     "n": 1,
+     "sha256": "abe174b8a5277101036835eac7b4a0e66504db0bacd6a5402fb381cd5d0885dd",
+     "counts": {
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19305127",
+     "n": 2,
+     "sha256": "f1b3978b8c2edab9eefc1fbd9c2b9222adaabccef1ece20b60217c30c4d999b6",
+     "counts": {
+      "HAPSYO": 4
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19304581",
+     "n": 14,
+     "sha256": "f410c84b75e3ba43983b35e02cb15e71a25bfb48657587b29e1916c116d797aa",
+     "counts": {
+      "HAEYO": 16,
+      "NOUNSTOP": 17,
+      "QUESTION": 5,
+      "HAPSYO": 5
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19304493",
+     "n": 6,
+     "sha256": "2953533a1fca4c9ca1b754b3f98b9a02b70500eac78ba06b01bb1332f89f081e",
+     "counts": {
+      "HAEYO": 11,
+      "SEYO": 1,
+      "NOUNSTOP": 8,
+      "QUESTION": 3,
+      "HAPSYO": 2
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19303435",
+     "n": 6,
+     "sha256": "721c6cea739bf340f5649c1b251016e24d4983ce4b47a1ae5fde3a90d9baa012",
+     "counts": {
+      "HAPSYO": 10,
+      "NOUNSTOP": 1,
+      "QUESTION": 2,
+      "HAEYO": 3
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19303040",
+     "n": 1,
+     "sha256": "bcdd08ed46afa4adcbb78aa3405fc93c1810361e3e6adeb0adada7626c89e45c",
+     "counts": {
+      "NOUNSTOP": 1,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302505",
+     "n": 1,
+     "sha256": "b7d2ad9bb34aff5bf862f436b4b580494fed843ec85d760dda8b2ccfd8601cbe",
+     "counts": {
+      "HAEYO": 2,
+      "HAPSYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302398",
+     "n": 4,
+     "sha256": "8ce0eb0d031e073bf7230cc9a269cac644d9c456226d4ce7ff88aff8da182ba3",
+     "counts": {
+      "QUESTION": 1,
+      "NOUNSTOP": 1,
+      "HAPSYO": 4,
+      "HAEYO": 2
+     }
+    }
+   ],
+   "tried": [
+    {
+     "url": "https://www.clien.net/service/board/cm_app/19302585",
+     "status": "short"
+    }
+   ],
+   "status": null,
+   "list_status": [
+    200
+   ]
+  },
+  "clien-park": {
+   "items": [
+    {
+     "url": "https://www.clien.net/service/board/park/19305896",
+     "sha256": "ac861202efeea2c4347250aae09f1728e2589238d3dcd532feef12adaa92fcf5",
+     "counts": {
+      "HAEYO": 4
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305892",
+     "sha256": "ff3a1b8afc9e9dcf9711caf6cb83eb90a069690b9137f96b3ac522c39ffe3e89",
+     "counts": {
+      "NOUNSTOP": 5
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305890",
+     "sha256": "3f709ea8b31ce87bbe44f89daa6710931cccb8ce7c51c7de3f07cfe7e8a4d33f",
+     "counts": {
+      "NOUNSTOP": 1,
+      "HAPSYO": 1,
+      "HAEYO": 4
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305887",
+     "sha256": "473ae535f9b91a81998c1651e740e3bc8e7e5a1cea5bc3e02a3db3da9be092fd",
+     "counts": {
+      "NOUNSTOP": 4,
+      "HAPSYO": 6
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305886",
+     "sha256": "b4be9b838da0629c67b4fa269d57943e9c4e79e932ea01e1c9c1af9e9ea96f96",
+     "counts": {
+      "NOUNSTOP": 2,
+      "HAPSYO": 1,
+      "HAEYO": 3,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305883",
+     "sha256": "0357f57af69139d21813924efcb82995b2fa0507bfba745d9404980eb34ec828",
+     "counts": {
+      "QUESTION": 2,
+      "NOUNSTOP": 1,
+      "HAPSYO": 2,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305881",
+     "sha256": "71abf888916a91c51c750c0342a6882115eeebaf2a5c7b9babd53598ca68a2e9",
+     "counts": {
+      "QUESTION": 7,
+      "HAEYO": 24,
+      "NOUNSTOP": 42,
+      "HAPSYO": 16,
+      "BANMAL": 4
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305880",
+     "sha256": "71ba5a8f36972dd70aff47fa448aad2da5ae41b60075426ae74c31214088f144",
+     "counts": {
+      "NOUNSTOP": 2,
+      "HAPSYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305879",
+     "sha256": "a7cd9047e25670aebaf9f812a0cfef2d574bc5a0b2dc43dc3f5e0d7e00ad0f16",
+     "counts": {
+      "HAEYO": 2,
+      "HAPSYO": 3,
+      "NOUNSTOP": 6
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305878",
+     "sha256": "95d5176b82222a0c45fdb1bc7ca32818d41fe232dc0fa5b7610a05f0f5b429cb",
+     "counts": {
+      "SEYO": 1,
+      "HAPSYO": 2
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305877",
+     "sha256": "03aa97c8ea2dc6742ad572da9a6de31271fdb5afd0c810be8b536ec32adc4855",
+     "counts": {
+      "NOUNSTOP": 2,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305876",
+     "sha256": "10c4fcaf36f5aba05cd097740ee917388f5ab8ac664bb9eb181e11d74c62d27e",
+     "counts": {
+      "HAPSYO": 5
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305873",
+     "sha256": "522eb8d0a36a5b8248e51790d435351cd16200fbd40a2f8feb560d596e7dced6",
+     "counts": {
+      "QUESTION": 2,
+      "NOUNSTOP": 1,
+      "HAPSYO": 2,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305872",
+     "sha256": "da4b967a70ad09e326d5a3ee9d8f875c01abf78ff79e0479539af00dd69dfc7f",
+     "counts": {
+      "HAPSYO": 1,
+      "HAEYO": 4
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305871",
+     "sha256": "81f7a0ce5b5033a6186bc4782b61ae4d1ef57d588ff3711417979d56deaee3fe",
+     "counts": {
+      "HAPSYO": 7,
+      "NOUNSTOP": 13,
+      "HAEYO": 1,
+      "QUESTION": 3
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305870",
+     "sha256": "25dcf68e2b50af359c605068e4cb95bf87c6e61f6c1026d6a12b350fb1a311f2",
+     "counts": {
+      "HAPSYO": 4,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305869",
+     "sha256": "616fb7e02bfbcbae46b70060e3c43c1bc896ba8925298bce422a155bff210339",
+     "counts": {
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305866",
+     "sha256": "1d9b9ca14fa8bc9f8c4f3aa435ce12e0f73391f4d5716a9504d4c296b4ca39f7",
+     "counts": {
+      "HAEYO": 3,
+      "HAPSYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305865",
+     "sha256": "ba07693a5f3201880d75dba536a4e4de2d138dec64a2fbff3e3fed5e94a3a64c",
+     "counts": {
+      "HAEYO": 2,
+      "NOUNSTOP": 4,
+      "HAPSYO": 2
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305864",
+     "sha256": "ea8256fd46286bf19bf32dfb40fbb31e87927d7ab49ee386d2f93083630844f1",
+     "counts": {
+      "HANDA": 1,
+      "NOUNSTOP": 3,
+      "HAEYO": 2,
+      "HAPSYO": 1
+     }
+    }
+   ],
+   "comments": [
+    {
+     "url": "https://www.clien.net/service/board/park/19305892",
+     "n": 1,
+     "sha256": "7513ec942f7ee372c98703bb2e86353376acdaa0d03762aff848f0bfac85e159",
+     "counts": {
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305890",
+     "n": 43,
+     "sha256": "07dc98d51d160b7373c84f37e181b01ea33a9862d426b044f1f6c9c6f4c85307",
+     "counts": {
+      "QUESTION": 13,
+      "HAEYO": 31,
+      "HAPSYO": 31,
+      "NOUNSTOP": 10,
+      "BANMAL": 3,
+      "HANDA": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305887",
+     "n": 13,
+     "sha256": "06139f7d7cf83a825e580d182ec2538a12f242a471f84858db1a52b30b401b92",
+     "counts": {
+      "HAEYO": 11,
+      "HAPSYO": 10,
+      "NOUNSTOP": 4,
+      "QUESTION": 5
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305886",
+     "n": 3,
+     "sha256": "713a1e07a5bdd964535e611391dd20c0c877323b00d8c1c5757d22de4f1b9813",
+     "counts": {
+      "NOUNSTOP": 3,
+      "HAPSYO": 3,
+      "HAEYO": 1
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305883",
+     "n": 24,
+     "sha256": "d1ceabe2cec3d0cc6ea312442e573895abc320f0d9cadde2af52d57b2475e112",
+     "counts": {
+      "QUESTION": 8,
+      "HAPSYO": 20,
+      "SEYO": 1,
+      "HAEYO": 21,
+      "BANMAL": 2,
+      "NOUNSTOP": 13
+     }
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305881",
+     "n": 16,
+     "sha256": "508955ff8b5937d90b5089caa0ce155f59cc9a6a636a8ba409e5ac6034beafdf",
+     "counts": {
+      "HAPSYO": 7,
+      "NOUNSTOP": 3,
+      "HAEYO": 17,
+      "HANDA": 1,
+      "SEYO": 1
+     }
+    }
+   ],
+   "tried": [
+    {
+     "url": "https://www.clien.net/service/board/park/19305885",
+     "status": "short"
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305882",
+     "status": "short"
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305875",
+     "status": "short"
+    },
+    {
+     "url": "https://www.clien.net/service/board/park/19305867",
+     "status": "short"
+    }
+   ],
+   "status": null,
+   "list_status": [
+    200
+   ]
+  },
+  "ruliweb-pc": {
+   "items": [
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360827",
+     "sha256": "9d81e7eaccc37e638eb354c257c748b849d07603bf632dfba1261efa8209b74b",
+     "counts": {
+      "NOUNSTOP": 3
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360906",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360903",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360902",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360901",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360900",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360899",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360896",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360885",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360872",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360870",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360868",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360865",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360857",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360851",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360846",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360845",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360826",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360825",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360824",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360823",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360822",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360821",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360820",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360819",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360818",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360817",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/pc/board/300006/read/2360807",
+     "status": "short"
+    }
+   ],
+   "status": null,
+   "list_status": [
+    200
+   ]
+  },
+  "ruliweb-humor": {
+   "items": [
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693984",
+     "sha256": "142b6b150f6a5c9a499d8bf9f7016346c39f7906f1ec1062132126cef792c4e1",
+     "counts": {
+      "NOUNSTOP": 2,
+      "NOMINAL": 1
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693980",
+     "sha256": "23afb8afd8df4ee526c4b09368d590489fd71081a3b1af24f35299a78ca3662d",
+     "counts": {
+      "NOMINAL": 1,
+      "NOUNSTOP": 3,
+      "BANMAL": 1
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693979",
+     "sha256": "8a552b75acbd28705e1540f3c97f822bf1318ef4f6142545f209208f583a6f34",
+     "counts": {
+      "BANMAL": 2,
+      "NOUNSTOP": 4
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693977",
+     "sha256": "bab470bb7dab89c29f9ff7825f8ac5371046d2d8f45ae0b00fb3b86fec7ad992",
+     "counts": {
+      "NOMINAL": 1,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693971",
+     "sha256": "a5e8f178167c06d3e3aaed26c37e1583b68a1b5c771b62d5e2cd3336fbee69c5",
+     "counts": {
+      "NOUNSTOP": 3,
+      "BANMAL": 1
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693970",
+     "sha256": "27dfa16ea8bb2b9d89a73a66ddbc71f335ffe57e217802d214fa2caa668281ca",
+     "counts": {
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693966",
+     "sha256": "e8779ee74beee05daa5af08853c85dbd71452319fb29fab35f73e4cc20258a9c",
+     "counts": {
+      "NOUNSTOP": 15,
+      "BANMAL": 4
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693964",
+     "sha256": "b8ea9e37ec23fdc6e1c735cdf1d1869cd5275f06228115d2e787a5b5e56710b9",
+     "counts": {
+      "HANDA": 2,
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693960",
+     "sha256": "70e9cfda07b822dd363d328e30ba944e20c24ec54ff46b4f73ee5135cb312eb3",
+     "counts": {
+      "NOUNSTOP": 2,
+      "NOMINAL": 1
+     }
+    }
+   ],
+   "comments": [
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693984",
+     "n": 1,
+     "sha256": "e4f3130657919333eb5ed6130fcee84e65f7608cf79f68316be461657f0f23ba",
+     "counts": {
+      "NOUNSTOP": 1
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693980",
+     "n": 4,
+     "sha256": "55c53cfd4889c01cc8880f5588fbc6bd7d1d44e0cbb5628a23d326dcd63be5af",
+     "counts": {
+      "NOMINAL": 2,
+      "NOUNSTOP": 2,
+      "BANMAL": 1
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693966",
+     "n": 2,
+     "sha256": "c990e90dda6c8624ea948d00166d57b0af27b0aec43e3cd661f51ee8523602de",
+     "counts": {
+      "HANDA": 1,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693960",
+     "n": 4,
+     "sha256": "0cb4821911ae4a5b08fcd43b1a55d30ba47f5a653a5321ba0f8fe2266a7acb9c",
+     "counts": {
+      "NOUNSTOP": 3,
+      "BANMAL": 2,
+      "NOMINAL": 1
+     }
+    }
+   ],
+   "tried": [
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693987",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693986",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693985",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693983",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693982",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693981",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693978",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693976",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693975",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693974",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693973",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693972",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693969",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693968",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693967",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693965",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693963",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693962",
+     "status": "short"
+    },
+    {
+     "url": "https://bbs.ruliweb.com/community/board/300143/read/77693961",
+     "status": "short"
+    }
+   ],
+   "status": null,
+   "list_status": [
+    200
+   ]
+  },
+  "dc-programming": {
+   "items": [
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944764",
+     "sha256": "2dff1bd4c3cdb882cce0d2e6a5d0b54e151c7d0d11a2064a39fb1fc03c2e2e00",
+     "counts": {
+      "NOUNSTOP": 9,
+      "BANMAL": 2,
+      "QUESTION": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944760",
+     "sha256": "4345a563c550dfa27ac72a093ad712df642afff97c3352b038b6e054d9245b61",
+     "counts": {
+      "HAPSYO": 3,
+      "SEYO": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944758",
+     "sha256": "ef46f3d38b93fb64335069940ae8fa2cecb43e27420fc55af7d2693ffb4744fd",
+     "counts": {
+      "HANDA": 5,
+      "NOUNSTOP": 2
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944757",
+     "sha256": "d364bbda2085c6d757068ae8137255abaeea64663a4b13b3d3d72c6c582e9df9",
+     "counts": {
+      "NOUNSTOP": 3,
+      "HANDA": 4
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944756",
+     "sha256": "a052ed559a6f4326eccd871e839adafe22a0ca1a57cc0b1afc9f99f7258ed6a7",
+     "counts": {
+      "QUESTION": 1,
+      "NOUNSTOP": 4,
+      "BANMAL": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944754",
+     "sha256": "db23970ea95375fb94e8d62a7d3c4e0c586b2115fb58c513920b4aa3cbf0113f",
+     "counts": {
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944751",
+     "sha256": "9a9e9dafd6c1b2c86fcf3252aedac3361d336e409f3c3c1af290b82a3473d634",
+     "counts": {
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944750",
+     "sha256": "de79607ec692f539518552ee55392362a428943812982f7f337f25da9d70fb60",
+     "counts": {
+      "QUESTION": 1,
+      "NOUNSTOP": 5,
+      "BANMAL": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944749",
+     "sha256": "baf2bf39c17536195d58b0eafdfe68b2ccaf163224b3b095e2c0aed94669f170",
+     "counts": {
+      "NOUNSTOP": 2,
+      "HANDA": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944748",
+     "sha256": "124785fa3ca7d5d07f290d1f74d8846e5f5481d80d08fc93698e7ab69100afb7",
+     "counts": {
+      "NOUNSTOP": 2,
+      "QUESTION": 1,
+      "NOMINAL": 1,
+      "BANMAL": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944745",
+     "sha256": "c9dbcec9500759c8363b0ee684b997c5ec010a14d991ad1c807aef141645c7be",
+     "counts": {
+      "NOUNSTOP": 2,
+      "NOMINAL": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944744",
+     "sha256": "9e15ccc81e5a081b7f0975deb526e0696fd398885828659005ddd7ca54a44bc0",
+     "counts": {
+      "NOUNSTOP": 4
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944743",
+     "sha256": "a0f2ab6c2bb8722424121bdb3e6fdeb0a4f04063947356f335bc98ceb172550c",
+     "counts": {
+      "NOUNSTOP": 4
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944740",
+     "sha256": "99d9b69ad355001afe4876074be76dda5a124ed20a2dfe5472c7999d82d7f0b3",
+     "counts": {
+      "BANMAL": 1,
+      "NOUNSTOP": 2,
+      "NOMINAL": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944739",
+     "sha256": "8e3f5c764b256ed33a5141f384f443b2edfd5575fdf282bc7a1542cf6af110ba",
+     "counts": {
+      "NOUNSTOP": 4,
+      "QUESTION": 3
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944738",
+     "sha256": "4b2c83c9df9252bfd7f813280d6a7e04a683e867f4a7114dafa8e577b553ee07",
+     "counts": {
+      "NOUNSTOP": 3,
+      "BANMAL": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944737",
+     "sha256": "6147e94915f7e6afe7b6a2980ecad2a52344530d47f0ec93bf666f7cfa4725e8",
+     "counts": {
+      "BANMAL": 4,
+      "QUESTION": 1,
+      "NOMINAL": 1,
+      "NOUNSTOP": 5,
+      "HANDA": 1
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944735",
+     "sha256": "128975f3de5a7756d7227385387ffc053a466d7ecb4dc6c9590a48ff721d57b4",
+     "counts": {
+      "NOUNSTOP": 6,
+      "HAPSYO": 2
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944734",
+     "sha256": "44f6fe9f9dc3c3a46168e5a6687cf6d208325c0fc551a38201862f2e9f1b85b9",
+     "counts": {
+      "BANMAL": 1,
+      "NOUNSTOP": 3
+     }
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944729",
+     "sha256": "816235e43c1e3cf4d17e48f9b2bd8bdacb0b2b409bcfa8752bc781dca3eecd5c",
+     "counts": {
+      "NOUNSTOP": 2,
+      "NOMINAL": 1,
+      "QUESTION": 1
+     }
+    }
+   ],
+   "comments": [],
+   "tried": [
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944765",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944763",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944762",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944759",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944755",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944753",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944752",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944747",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944742",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944736",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944733",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944732",
+     "status": "short"
+    },
+    {
+     "url": "https://gall.dcinside.com/board/view/?id=programming&no=2944730",
+     "status": "short"
+    }
+   ],
+   "status": null,
+   "list_status": [
+    200
+   ]
+  },
+  "okky": {
+   "items": [],
+   "comments": [],
+   "tried": [],
+   "status": "스크립트 요청에 403으로 답해서 수집하지 않는다.",
+   "list_status": null
+  }
+ },
+ "summary": {
+  "readme": {
+   "docs": 15,
+   "sentences": {
+    "HANDA": 4,
+    "HAPSYO": 367,
+    "HAEYO": 1,
+    "BANMAL": 0,
+    "SEYO": 27,
+    "NOMINAL": 4,
+    "NOUNSTOP": 8,
+    "FRAGMENT": 150,
+    "QUESTION": 9
+   },
+   "gaejosik_docs": 2,
+   "eligible_docs": 15,
+   "style_docs": {
+    "handa": 0,
+    "hapnida": 15,
+    "haeyo": 0,
+    "banmal": 0
+   }
+  },
+  "techblog": {
+   "docs": 40,
+   "sentences": {
+    "HANDA": 32,
+    "HAPSYO": 4116,
+    "HAEYO": 1317,
+    "BANMAL": 3,
+    "SEYO": 47,
+    "NOMINAL": 8,
+    "NOUNSTOP": 58,
+    "FRAGMENT": 129,
+    "QUESTION": 113
+   },
+   "gaejosik_docs": 1,
+   "eligible_docs": 39,
+   "style_docs": {
+    "handa": 0,
+    "hapnida": 29,
+    "haeyo": 9,
+    "banmal": 0
+   }
+  },
+  "reference": {
+   "docs": 30,
+   "sentences": {
+    "HANDA": 1990,
+    "HAPSYO": 0,
+    "HAEYO": 0,
+    "BANMAL": 0,
+    "SEYO": 0,
+    "NOMINAL": 0,
+    "NOUNSTOP": 65,
+    "FRAGMENT": 91,
+    "QUESTION": 3
+   },
+   "gaejosik_docs": 0,
+   "eligible_docs": 30,
+   "style_docs": {
+    "handa": 30,
+    "hapnida": 0,
+    "haeyo": 0,
+    "banmal": 0
+   }
+  },
+  "news_summary": {
+   "docs": 20,
+   "sentences": {
+    "HANDA": 0,
+    "HAPSYO": 0,
+    "HAEYO": 0,
+    "BANMAL": 0,
+    "SEYO": 0,
+    "NOMINAL": 972,
+    "NOUNSTOP": 24,
+    "FRAGMENT": 115,
+    "QUESTION": 9
+   },
+   "gaejosik_docs": 20,
+   "eligible_docs": 0,
+   "style_docs": {
+    "handa": 0,
+    "hapnida": 0,
+    "haeyo": 0,
+    "banmal": 0
+   }
+  },
+  "community_post": {
+   "docs": 90,
+   "sentences": {
+    "HANDA": 18,
+    "HAPSYO": 373,
+    "HAEYO": 132,
+    "BANMAL": 25,
+    "SEYO": 28,
+    "NOMINAL": 11,
+    "NOUNSTOP": 365,
+    "FRAGMENT": 0,
+    "QUESTION": 46
+   },
+   "gaejosik_docs": 34,
+   "eligible_docs": 56,
+   "style_docs": {
+    "handa": 2,
+    "hapnida": 38,
+    "haeyo": 9,
+    "banmal": 2
+   }
+  },
+  "community_comment": {
+   "docs": 32,
+   "sentences": {
+    "HANDA": 4,
+    "HAPSYO": 249,
+    "HAEYO": 198,
+    "BANMAL": 8,
+    "SEYO": 8,
+    "NOMINAL": 3,
+    "NOUNSTOP": 95,
+    "FRAGMENT": 0,
+    "QUESTION": 59
+   },
+   "gaejosik_docs": 4,
+   "eligible_docs": 23,
+   "style_docs": {
+    "handa": 0,
+    "hapnida": 11,
+    "haeyo": 6,
+    "banmal": 0
+   }
+  },
+  "public_form": {
+   "docs": 1,
+   "sentences": {
+    "HANDA": 4,
+    "HAPSYO": 0,
+    "HAEYO": 0,
+    "BANMAL": 0,
+    "SEYO": 0,
+    "NOMINAL": 20,
+    "NOUNSTOP": 0,
+    "FRAGMENT": 108,
+    "QUESTION": 0
+   },
+   "gaejosik_docs": 1,
+   "eligible_docs": 1,
+   "style_docs": {
+    "handa": 1,
+    "hapnida": 0,
+    "haeyo": 0,
+    "banmal": 0
+   }
+  }
+ },
+ "decision": {
+  "readme": {
+   "style": "hapnida",
+   "share": 1.0
+  },
+  "techblog": {
+   "style": "hapnida",
+   "share": 0.744
+  },
+  "reference": {
+   "style": "handa",
+   "share": 1.0
+  },
+  "news_summary": {
+   "style": "gaejosik",
+   "share": 1.0
+  },
+  "community_post": {
+   "style": "unclear",
+   "share": 0.679
+  },
+  "community_comment": {
+   "style": "unclear",
+   "share": 0.478
+  },
+  "public_form": {
+   "style": "gaejosik",
+   "share": 1.0
+  }
+ }
+}
