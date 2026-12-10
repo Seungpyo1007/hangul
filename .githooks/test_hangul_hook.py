@@ -59,3 +59,9 @@ def test_commit_msg_blocks_errors_and_passes_clean_message(tmp_path):
     assert run("feat: 메시지 검사 추가\n본문이 바로 붙었다.\n") == 1  # 빈 줄 없음
     assert run("Merge branch 'main'\n") == 0
     assert run("# 주석만 있다\n") == 0  # 빈 메시지는 git이 막는다
+
+
+def test_repo_config_sets_style_by_path():
+    cfg = H.load_config(H.find_config(H.ROOT / "README.md"))
+    assert cfg.for_file(H.ROOT / "README.md").style_default == "hapnida"
+    assert cfg.for_file(H.ROOT / "skills" / "spec-writing" / "SKILL.md").style_default == "handa"

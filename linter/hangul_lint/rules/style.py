@@ -1,7 +1,7 @@
 """R4 문체.
 
 - 서술문(문단·인용·목록의 문장형 항목)의 문체를 한다체·합니다체·해요체로 나눠 다수와 다른 문장을 표시한다.
-  설정 [style] enforce = true면 다수와 상관없이 기본 문체를 기준으로 삼는다.
+  설정 [style] enforce = true나 경로별 문체([style.paths])가 있으면 다수와 상관없이 그 문체를 기준으로 삼는다.
   '~하세요'는 합니다체와 해요체 문서에 함께 쓰므로 다수를 셀 때 빼고, 한다체 문서에서만 표시한다.
 - 문장으로 쓴 문단 속 명사형 종결('~함', '완료.')을 표시한다.
 - 목록: 같은 깊이 형제 항목이 3개 이상일 때만, 문장형과 개조식이 섞이면 소수 쪽을 표시한다.
@@ -18,7 +18,8 @@ from ..document import Document, Finding
 from ..segment import FRAGMENT_FORMS, SENTENCE_FORMS, SEYO, STYLE_NAME, tail
 
 STYLE_CLASS = {"handa": "HANDA", "hapnida": "HAPSYO", "haeyo": "HAEYO"}
-BASIS = {"existing": "기존 문장의 문체", "config": "설정한 기본 문체"}
+BASIS = {"existing": "기존 문장의 문체", "path": "경로별로 정한 문체", "option": "--style로 정한 문체",
+         "config": "설정한 기본 문체"}
 HINT = {
     ("HANDA", "HAPSYO"): "예: '합니다'→'한다'(동사)·'하다'(형용사), '입니다'→'이다', '있습니다'→'있다'",
     ("HANDA", "HAEYO"): "예: '해요'→'한다', '이에요'→'이다', '있어요'→'있다'",

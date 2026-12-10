@@ -9,10 +9,11 @@ import argparse
 import json
 import os
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from . import __version__
-from .config import Config, find_config, load_config
+from .config import STYLES, Config, find_config, load_config
 from .engine import Result, fix_text, lint_text
 
 SKIP_DIRS = {"node_modules", "__pycache__", "dist", "build", "venv"}
@@ -81,6 +82,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--stdin", action="store_true", help="표준 입력을 검사")
     ap.add_argument("--stdin-path", help="--stdin 내용의 가상 경로(설정 탐색용)")
     ap.add_argument("--rules", help="돌릴 규칙만, 예: R1,R2")
+    ap.add_argument("--style", choices=STYLES,
+                    help="이 문체를 기준으로 검사: handa(한다체), hapnida(합니다체), haeyo(해요체), gaejosik(개조식)")
     ap.add_argument("--version", action="version", version=__version__)
     args = ap.parse_args(argv)
 
@@ -105,6 +108,10 @@ def main(argv: list[str] | None = None) -> int:
         cfg, has_cfg = configs.for_file(path)
         if path is not None and cfg.excluded(path):
             continue
+        if path is not None:
+            cfg = cfg.for_file(path)
+        if args.style:
+            cfg = replace(cfg, style_default=args.style, style_enforce=True, style_source="option")
         mode = args.mode if args.mode != "auto" else ("full" if has_cfg else "light")
         name = str(path) if path else "<stdin>"
         applied = []
@@ -131,6 +138,7 @@ def main(argv: list[str] | None = None) -> int:
                     "path": name,
                     "mode": mode,
                     "config": str(cfg.path) if cfg.path else None,
+                    "style": {"default": cfg.style_default, "enforce": cfg.style_enforce, "source": cfg.style_source},
                     "fixed": [f.to_dict() for f in applied],
                     "findings": [f.to_dict() for f in res.findings],
                     "notes": [n.message for n in res.notes],

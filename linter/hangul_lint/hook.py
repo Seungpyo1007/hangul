@@ -10,6 +10,7 @@
 - 설정 파일이 없으면 표기·조사(R1·R2) 오류를 알리기만 한다. 고치지도 막지도 않는다(개인 노트 보호).
 - 이번 편집으로 바뀐 줄의 결과만 다룬다. 기존 위반 때문에 편집이 막히지 않게 하기 위해서다.
 - 기존 문서를 고칠 때는 원래 있던 문장의 문체(한다체·합니다체·해요체)를 기준으로 삼는다.
+  그런 문체가 뚜렷하지 않으면 경로별 문체([style.paths]), 그다음 기본 문체를 쓴다.
 - HANGUL_LINT=off면 아무것도 하지 않는다.
 
 환경 변수
@@ -292,6 +293,7 @@ def post_tool_use(inp: dict) -> dict | None:
     cfg = load_config(cp) if cp else Config()
     if cp and cfg.excluded(p):
         return None
+    cfg = cfg.for_file(p)
     changed = changed_lines(tool, ti, inp.get("tool_response"), text)
     name = short(p, cwd)
 
@@ -397,6 +399,7 @@ def stop(inp: dict) -> dict | None:
                 cfg = load_config(cp) if cp else Config()
                 if cfg.excluded(p):
                     continue
+                cfg = cfg.for_file(p)
                 res = lint_text(got[0], str(p), cfg, "full")
                 for f in res.errors:
                     scanned.append(item_of(p.resolve(), f, fingerprint(p.resolve(), f, res.doc)))
@@ -413,7 +416,7 @@ def stop(inp: dict) -> dict | None:
             if not got:
                 continue
             cp = find_config(p.parent)
-            cfg = with_style(load_config(cp) if cp else Config(), st.data["style"].get(path))
+            cfg = with_style((load_config(cp) if cp else Config()).for_file(p), st.data["style"].get(path))
             res = lint_text(got[0], path, cfg, "full")
             now = {fingerprint(p, f, res.doc): f for f in res.findings}
             for x in pending:

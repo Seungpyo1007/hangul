@@ -112,3 +112,15 @@ def test_edit_follows_existing_haeyo_doc(env):
     post(env, doc, tool="Edit", resp={"structuredPatch": patch})
     assert "기존 문장의 문체는 해요체" in stop(env)["reason"]
 
+
+def test_path_style_applies_to_new_doc_but_existing_style_wins(env):
+    (env / ".hangul.toml").write_text('[style.paths]\n"docs/*" = "hapnida"\n', encoding="utf-8")
+    new = env / "docs" / "guide.md"
+    new.write_text("설치한다. 실행한다.\n", encoding="utf-8")
+    post(env, new)
+    assert "경로별로 정한 문체는 합니다체" in stop(env)["reason"]
+    old = env / "docs" / "spec.md"
+    old.write_text("서버는 요청을 받는다. 결과를 저장한다. 로그를 남긴다.\n\n새 문장을 쓴다.\n", encoding="utf-8")
+    patch = [{"oldStart": 1, "newStart": 1, "lines": [" 서버는", " ", "+새 문장을 쓴다."]}]
+    post(env, old, tool="Edit", resp={"structuredPatch": patch}, sid="t")
+    assert stop(env, sid="t") is None  # 기존 문서가 한다체로 뚜렷하면 경로 설정보다 기존 문체를 따른다

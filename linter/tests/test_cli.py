@@ -38,3 +38,17 @@ def test_stdin_and_usage():
     r = run("--stdin", "--json", stdin="JSON를 받는다.\n")
     assert json.loads(r.stdout)["summary"]["errors"] == 1
     assert run().returncode == 2
+
+
+def test_style_option_and_path_entries(tmp_path):
+    doc = tmp_path / "README.md"
+    doc.write_text("설치한다. 실행한다.\n", encoding="utf-8")
+    plain = json.loads(run("--json", "--no-config", str(doc)).stdout)["files"][0]
+    assert plain["findings"] == [] and plain["style"]["source"] == "config"
+    forced = json.loads(run("--json", "--no-config", "--style", "hapnida", str(doc)).stdout)["files"][0]
+    assert forced["style"] == {"default": "hapnida", "enforce": True, "source": "option"}
+    assert [x["rule"] for x in forced["findings"]] == ["R4.style", "R4.style"]
+    (tmp_path / ".hangul.toml").write_text('[style.paths]\n"README.md" = "hapnida"\n', encoding="utf-8")
+    by_path = json.loads(run("--json", str(doc)).stdout)["files"][0]
+    assert by_path["style"]["source"] == "path" and len(by_path["findings"]) == 2
+    assert "경로별로 정한 문체는 합니다체" in by_path["findings"][0]["message"]

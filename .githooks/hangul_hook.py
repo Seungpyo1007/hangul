@@ -88,6 +88,7 @@ def pre_commit() -> int:
         cfg = load_config(find_config(ROOT / path))
         if cfg.excluded(ROOT / path):
             continue
+        cfg = cfg.for_file(ROOT / path)
         try:
             text = git("show", f":{path}")
         except UnicodeDecodeError:
