@@ -1,0 +1,12 @@
+#!/bin/sh
+# git 훅 진입점: Python 3.11 이상을 찾아 hangul_hook.py를 이 훅 이름으로 실행한다.
+# 맞는 Python이 없으면 검사하지 못하므로 커밋을 막는다.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+for c in python3.15 python3.14 python3.13 python3.12 python3.11 python3 /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+  p=$(command -v "$c" 2>/dev/null) || continue
+  if "$p" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
+    exec "$p" -I "$DIR/hangul_hook.py" "$(basename -- "$0")" "$@"
+  fi
+done
+echo "hangul-lint: Python 3.11 이상을 찾지 못해 커밋을 막았다. 검사 없이 커밋하려면 --no-verify를 쓴다." >&2
+exit 1

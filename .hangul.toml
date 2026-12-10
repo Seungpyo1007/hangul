@@ -1,0 +1,16 @@
+# 이 저장소 문서의 검사 설정입니다. 플러그인 훅과 커밋 훅(.githooks)이 함께 씁니다.
+# 문서는 합니다체로 씁니다. 나머지는 기본값('해야 한다', 표준 표기 오류)을 따릅니다.
+
+[style]
+default = "hapnida"
+
+[paths]
+# 일부러 틀리게 쓴 예문, 평가 과제 입력, 평가에서 모델이 쓴 문서, 원문 자료는 검사하지 않습니다.
+exclude = [
+  "linter/tests/fixtures/*",
+  "eval/tasks/files/*",
+  "eval/case-study/docs/*",
+  "eval/case-study-rfp/docs/*",
+  "eval/case-study-rfp/original/*",
+  "eval/case-study-rfp/workspace/*",
+]
