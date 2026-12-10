@@ -8,6 +8,7 @@ default = "hapnida"
 [style.paths]
 "*.md" = "hapnida"
 "skills/*" = "handa"
+"skills/spec-writing/templates/readme.md" = "hapnida"
 
 [paths]
 # 일부러 틀리게 쓴 예문, 평가 과제 입력, 평가에서 모델이 쓴 문서, 원문 자료는 검사하지 않습니다.
