@@ -1,0 +1,238 @@
+# R1 표기 사전. 열: variant(틀린 표기) canonical(표준) kind group level boundary exclude note test_pos test_neg
+# kind: loanword(외래어) | saisiot(사이시옷) | spelling(맞춤법) | spacing(띄어쓰기)
+# group: standard | contested(개발자에게 낯선 표준형 — 설정 [orthography] contested로 수준 조절)
+# boundary: any(어디서나) | left(앞이 한글·영문·숫자가 아닐 때만)
+# exclude: 매치 앞뒤 12자 안에 이 정규식이 있으면 건너뜀
+# doc_exclude: 문서 어디든 이 정규식이 있으면 그 문서에서는 건너뜀
+# 각 항목은 국립국어원 외래어 표기 용례·표준국어대사전 기준으로 손으로 골랐다(참조만, 원문 복제 없음).
+variant	canonical	kind	group	level	boundary	exclude	note	test_pos	test_neg	doc_exclude
+메세지	메시지	loanword	standard	error	any		외래어 표기법		
+컨텐츠	콘텐츠	loanword	standard	error	any		외래어 표기법		
+엑세스	액세스	loanword	standard	error	any		외래어 표기법		
+억세스	액세스	loanword	standard	error	any		외래어 표기법		
+어플리케이션	애플리케이션	loanword	standard	error	any		외래어 표기법		
+어플리캐이션	애플리케이션	loanword	standard	error	any		외래어 표기법		
+릴리즈	릴리스	loanword	standard	error	any		외래어 표기법		
+릴리이즈	릴리스	loanword	standard	error	any		외래어 표기법		
+캐쉬	캐시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+쉘	셸	loanword	standard	error	any		외래어 표기법	쉘 스크립트를 실행한다.	
+플래쉬	플래시	loanword	standard	error	any		외래어 표기법		
+데이타	데이터	loanword	standard	error	any		외래어 표기법		
+디렉토리	디렉터리	loanword	standard	error	any		외래어 표기법		
+아키텍쳐	아키텍처	loanword	standard	error	any		외래어 표기법('쳐'는 '처')		
+아키텍춰	아키텍처	loanword	standard	error	any		외래어 표기법		
+프레임웍	프레임워크	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+비지니스	비즈니스	loanword	standard	error	any		외래어 표기법		
+메쏘드	메서드	loanword	standard	error	any		외래어 표기법		
+메소드	메서드	loanword	contested	error	any		외래어 표기법		
+리팩토링	리팩터링	loanword	contested	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+타켓	타깃	loanword	standard	error	any		외래어 표기법		
+타겟	타깃	loanword	contested	error	any		외래어 표기법		
+컨텍스트	콘텍스트	loanword	contested	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+컨퍼런스	콘퍼런스	loanword	standard	error	any		외래어 표기법		
+컨솔	콘솔	loanword	standard	error	any		외래어 표기법		
+컨셉트	콘셉트	loanword	standard	error	any		외래어 표기법		
+컨셉	콘셉트	loanword	standard	error	any		외래어 표기법	컨셉을 정한다.	
+워크플로우	워크플로	loanword	contested	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+오버플로우	오버플로	loanword	contested	error	any		외래어 표기법(이중 모음 [ou]는 '오')		
+플로우차트	플로차트	loanword	contested	error	any		외래어 표기법(이중 모음 [ou]는 '오')		
+윈도우	윈도	loanword	contested	warning	any	[Ww]indows|리눅스|[Ll]inux|macOS|맥OS|윈도우\s*(?:\d|서버|OS|운영|노드|컨테이너|환경|머신|호스트|파드|이미지|PC|용|버전|기반|전용|사용자|워커)	외래어 표기법(제품명 Windows는 예외)			[Ww]indows|윈도우\s*(?:노드|서버|컨테이너|운영\s*체제)
+스냅샷	스냅숏	loanword	contested	error	any		외래어 표기법		
+스크린샷	스크린숏	loanword	contested	error	any		외래어 표기법		
+컬럼	칼럼	loanword	contested	error	any		외래어 표기법		
+썸네일	섬네일	loanword	contested	error	any		외래어 표기법		
+블럭	블록	loanword	standard	error	any		외래어 표기법		
+스케쥴	스케줄	loanword	standard	error	any		외래어 표기법('쥬'는 '주')		
+네비게이션	내비게이션	loanword	standard	error	any		외래어 표기법		
+뱃지	배지	loanword	standard	error	any		외래어 표기법		
+데스크탑	데스크톱	loanword	standard	error	any		외래어 표기법		
+랩탑	랩톱	loanword	standard	error	any		외래어 표기법		
+써드파티	서드파티	loanword	standard	error	any		외래어 표기법		
+써드 파티	서드 파티	loanword	standard	error	any		외래어 표기법		
+쓰루풋	스루풋	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+쓰레드	스레드	loanword	standard	error	any		외래어 표기법		
+쓰로틀링	스로틀링	loanword	standard	error	any		외래어 표기법		
+컨넥션	커넥션	loanword	standard	error	any		외래어 표기법		
+콘넥션	커넥션	loanword	standard	error	any		외래어 표기법		
+콜렉션	컬렉션	loanword	standard	error	any		외래어 표기법		
+제네레이터	제너레이터	loanword	standard	error	any		외래어 표기법		
+아답터	어댑터	loanword	standard	error	any		외래어 표기법		
+어뎁터	어댑터	loanword	standard	error	any		외래어 표기법		
+메뉴얼	매뉴얼	loanword	standard	error	any		외래어 표기법		
+렌탈	렌털	loanword	standard	error	any		외래어 표기법		
+템플렛	템플릿	loanword	standard	error	any		외래어 표기법		
+포멧	포맷	loanword	standard	error	any		외래어 표기법		
+벨리데이션	밸리데이션	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+벨리데이터	밸리데이터	loanword	standard	error	any		외래어 표기법		
+벨류	밸류	loanword	standard	error	any		외래어 표기법		
+발란스	밸런스	loanword	standard	error	any		외래어 표기법		
+벨런스	밸런스	loanword	standard	error	any		외래어 표기법		
+발란서	밸런서	loanword	standard	error	any		외래어 표기법		
+벨런서	밸런서	loanword	standard	error	any		외래어 표기법		
+헨들러	핸들러	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+헨들	핸들	loanword	standard	error	any		외래어 표기법		
+커멘드	커맨드	loanword	standard	error	any		외래어 표기법		
+에이젼트	에이전트	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+해쉬	해시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+푸쉬	푸시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+플러쉬	플러시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+대쉬	대시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+슬래쉬	슬래시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+리프레쉬	리프레시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+퍼블리쉬	퍼블리시	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+크래쉬	크래시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+브러쉬	브러시	loanword	standard	error	any		외래어 표기법('쉬'는 '시')		
+맵핑	매핑	loanword	standard	error	any		외래어 표기법		
+캡쳐	캡처	loanword	standard	error	any		외래어 표기법('쳐'는 '처')		
+피쳐	피처	loanword	standard	error	any		외래어 표기법('쳐'는 '처')		
+시그니쳐	시그너처	loanword	standard	error	any		우리말샘 규범 표기		
+텍스쳐	텍스처	loanword	standard	error	any		외래어 표기법('쳐'는 '처')		
+스트럭쳐	스트럭처	loanword	standard	error	any		외래어 표기법('쳐'는 '처')		
+프리젠테이션	프레젠테이션	loanword	standard	error	any		외래어 표기법		
+메니페스트	매니페스트	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+메니저	매니저	loanword	standard	error	any		외래어 표기법		
+페키지	패키지	loanword	standard	error	any		외래어 표기법		
+페턴	패턴	loanword	standard	error	any		외래어 표기법		
+레가시	레거시	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+스텍	스택	loanword	standard	error	any		외래어 표기법		
+셋팅	세팅	loanword	standard	error	any		외래어 표기법		
+챠트	차트	loanword	standard	error	any		외래어 표기법		
+플렛폼	플랫폼	loanword	standard	error	any		외래어 표기법		
+쉐어	셰어	loanword	standard	error	any		외래어 표기법		
+쉐이더	셰이더	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+쉬프트	시프트	loanword	standard	error	any		외래어 표기법		
+인터렉티브	인터랙티브	loanword	standard	error	any		외래어 표기법		
+인터렉션	인터랙션	loanword	standard	error	any		외래어 표기법		
+켈린더	캘린더	loanword	standard	error	any		외래어 표기법		
+에니메이션	애니메이션	loanword	standard	error	any		외래어 표기법		
+엑션	액션	loanword	standard	error	any		외래어 표기법		
+트랜젝션	트랜잭션	loanword	standard	error	any		외래어 표기법		
+콘트롤러	컨트롤러	loanword	standard	error	any		외래어 표기법		
+콘트롤	컨트롤	loanword	standard	error	any		외래어 표기법		
+콘테이너	컨테이너	loanword	standard	error	any		외래어 표기법		
+콤포넌트	컴포넌트	loanword	standard	error	any		외래어 표기법		
+시퀸스	시퀀스	loanword	standard	error	any		외래어 표기법		
+래퍼런스	레퍼런스	loanword	standard	error	any		용례 미등재: 외래어 표기법 규칙에 따른 형태		
+랩퍼	래퍼	loanword	standard	error	any		외래어 표기법		
+메크로	매크로	loanword	standard	error	any		외래어 표기법		
+네트웍	네트워크	loanword	standard	error	any		외래어 표기법		
+포탈	포털	loanword	standard	error	any	조세\s*포탈|세금\s*포탈	외래어 표기법(逋脫 '조세 포탈'은 다른 말)		
+토탈	토털	loanword	standard	error	any		외래어 표기법		
+디지탈	디지털	loanword	standard	error	any		외래어 표기법		
+쥬피터	주피터	loanword	standard	error	any		외래어 표기법('쥬'는 '주')		
+최대값	최댓값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+최소값	최솟값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+기대값	기댓값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+결과값	결괏값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+함수값	함숫값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+대표값	대푯값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+초기값	초깃값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+절대값	절댓값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+근사값	근삿값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+극대값	극댓값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+극소값	극솟값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+고유값	고윳값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+임계값	임곗값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+꼭지점	꼭짓점	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+자리수	자릿수	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+재시도 회수	재시도 횟수	saisiot	standard	error	any		'횟수'(번수)와 '회수'(거두어들임)는 다른 말		
+시도 회수	시도 횟수	saisiot	standard	error	left		'횟수'(번수)와 '회수'(거두어들임)는 다른 말		
+호출 회수	호출 횟수	saisiot	standard	error	any		'횟수'(번수)와 '회수'(거두어들임)는 다른 말		
+반복 회수	반복 횟수	saisiot	standard	error	any		'횟수'(번수)와 '회수'(거두어들임)는 다른 말		
+요청 회수	요청 횟수	saisiot	standard	error	any		'횟수'(번수)와 '회수'(거두어들임)는 다른 말		
+실행 회수	실행 횟수	saisiot	standard	error	any		'횟수'(번수)와 '회수'(거두어들임)는 다른 말		
+실패 회수	실패 횟수	saisiot	standard	error	any		'횟수'(번수)와 '회수'(거두어들임)는 다른 말		
+최대 회수	최대 횟수	saisiot	standard	error	any		'횟수'(번수)와 '회수'(거두어들임)는 다른 말		
+갯수	개수	spelling	standard	error	any		맞춤법(사이시옷 없음)		
+몇일	며칠	spelling	standard	error	any		맞춤법		
+됬	됐	spelling	standard	error	any		맞춤법('되었'의 준말은 '됐')	처리가 완료됬다.	
+되야	돼야	spelling	standard	error	any		맞춤법('되어야'의 준말은 '돼야')	값이 갱신되야 한다.	
+되서	돼서	spelling	standard	error	any		맞춤법('되어서'의 준말은 '돼서')	오류가 되서 멈춘다.	
+되요	돼요	spelling	standard	error	any		맞춤법('되어요'의 준말은 '돼요')	이렇게 하면 되요.	
+금새	금세	spelling	standard	error	any		맞춤법		
+오랫만	오랜만	spelling	standard	error	any		맞춤법		
+일일히	일일이	spelling	standard	error	any		맞춤법		
+깨끗히	깨끗이	spelling	standard	error	any		맞춤법		
+꼼꼼이	꼼꼼히	spelling	standard	error	any		맞춤법		
+틈틈히	틈틈이	spelling	standard	error	any		맞춤법		
+곰곰히	곰곰이	spelling	standard	error	any		맞춤법		
+번번히	번번이	spelling	standard	error	any		맞춤법		
+일찌기	일찍이	spelling	standard	error	any		맞춤법		
+왠만	웬만	spelling	standard	error	any		맞춤법		
+왠일	웬일	spelling	standard	error	any		맞춤법		
+희안	희한	spelling	standard	error	any		맞춤법		
+역활	역할	spelling	standard	error	any		맞춤법		
+어의없	어이없	spelling	standard	error	any		맞춤법		
+내노라	내로라	spelling	standard	error	any		맞춤법		
+대채로	대체로	spelling	standard	error	any		맞춤법		
+할려고	하려고	spelling	standard	error	any		맞춤법('-려고' 앞에 ㄹ을 덧붙이지 않음)	배포할려고 한다.	
+할려면	하려면	spelling	standard	error	any		맞춤법('-려면' 앞에 ㄹ을 덧붙이지 않음)	배포할려면 승인이 필요하다.	
+할려는	하려는	spelling	standard	error	any		맞춤법('-려는' 앞에 ㄹ을 덧붙이지 않음)	배포할려는 경우	
+될려면	되려면	spelling	standard	error	any		맞춤법('-려면' 앞에 ㄹ을 덧붙이지 않음)	승인될려면 조건이 있다.	
+않된	안 된	spelling	standard	error	any		'안'(부정 부사)과 '않'(않다)은 다르다	배포하면 않된다.	
+않돼	안 돼	spelling	standard	error	any		'안'(부정 부사)과 '않'(않다)은 다르다	배포하면 않돼.	
+서는 안된	서는 안 된	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)	배포해서는 안된다.	
+서는 안됩	서는 안 됩	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)	배포해서는 안됩니다.	
+면 안된	면 안 된	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)	배포하면 안된다.	
+면 안됩	면 안 됩	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)	배포하면 안됩니다.	
+지않	지 않	spacing	standard	error	any		띄어쓰기(보조 용언 '않다'는 띄어 씀)	값을 저장하지않는다.	
+시그니처	시그너처	loanword	contested	error	any		우리말샘 규범 표기		
+리포지토리	리포지터리	loanword	contested	error	any		우리말샘·가나다 #334621		
+레포지토리	리포지터리	loanword	contested	error	any		우리말샘·가나다 #334621		
+프로파일	프로필	loanword	contested	error	any	프로파일링|프로파일러	외래어 표기 용례		
+후크	훅	loanword	standard	error	any		외래어 표기 용례·표준국어대사전		
+패러미터	파라미터	loanword	standard	error	any		외래어 표기 용례·표준국어대사전		
+세트업	셋업	loanword	standard	error	any		외래어 표기 용례		
+데이터셋	데이터 세트	loanword	contested	warning	any		우리말샘(복합어 용례)		
+라이센스	라이선스	loanword	standard	error	any		외래어 표기 용례(오표기)		
+버젼	버전	loanword	standard	error	any		외래어 표기 용례(오표기)		
+레포트	리포트	loanword	standard	error	any		외래어 표기 용례(오표기)		
+화일	파일	loanword	standard	error	left		외래어 표기 용례(오표기)		
+메카니즘	메커니즘	loanword	standard	error	any		외래어 표기 용례(오표기)		
+매커니즘	메커니즘	loanword	standard	error	any		외래어 표기 용례(오표기)		
+다이알로그	다이얼로그	loanword	standard	error	any		외래어 표기 용례(오표기)		
+다이아그램	다이어그램	loanword	standard	error	any		외래어 표기 용례(오표기)		
+블락체인	블록체인	loanword	standard	error	any		외래어 표기 용례(오표기)		
+로긴	로그인	loanword	standard	error	any		외래어 표기 용례(오표기)		
+클라스	클래스	loanword	standard	error	any		외래어 표기 용례(오표기)		
+쉐마	스키마	loanword	standard	error	any		외래어 표기 용례(오표기)		
+셰마	스키마	loanword	standard	error	any		외래어 표기 용례(오표기)		
+스케마	스키마	loanword	standard	error	any		외래어 표기 용례(오표기)		
+백터	벡터	loanword	standard	error	any		외래어 표기 용례(오표기)		
+리지스터	레지스터	loanword	standard	error	any		외래어 표기 용례(오표기)		
+레지스타	레지스터	loanword	standard	error	any		외래어 표기 용례(오표기)		
+콤파일러	컴파일러	loanword	standard	error	any		외래어 표기 용례(오표기)		
+그라픽	그래픽	loanword	standard	error	any		외래어 표기 용례(오표기)		
+리세트	리셋	loanword	standard	error	any		외래어 표기 용례(오표기)		
+리더쉽	리더십	loanword	standard	error	any		외래어 표기 용례(오표기)		
+멤버쉽	멤버십	loanword	standard	error	any		외래어 표기 용례(오표기)		
+파라다임	패러다임	loanword	standard	error	any		외래어 표기 용례(오표기)		
+비쥬얼	비주얼	loanword	standard	error	any		외래어 표기법('쥬'는 '주')		
+타블렛	태블릿	loanword	standard	error	any		외래어 표기 용례(오표기)		
+리모콘	리모컨	loanword	standard	error	any		외래어 표기 용례(오표기)		
+테크놀러지	테크놀로지	loanword	standard	error	any		우리말샘 규범 표기		
+프론트	프런트	loanword	contested	error	any		외래어 표기 용례(프런트)		
+다이나믹	다이내믹	loanword	contested	error	any		우리말샘 규범 표기		
+런칭	론칭	loanword	contested	error	any		우리말샘 규범 표기		
+그라데이션	그러데이션	loanword	contested	error	any		외래어 표기 용례		
+어플	앱	loanword	standard	error	any	어플라이|어플리	외래어 표기 용례(앱 [app])		
+경계값	경곗값	saisiot	standard	error	any		사이시옷(표준국어대사전)		
+한계값	한곗값	saisiot	standard	error	any		사이시옷(우리말샘)		
+목표값	목푯값	saisiot	standard	error	any		사이시옷(우리말샘)		
+소숫점	소수점	spelling	standard	error	any		표준국어대사전(소수점)		
+수 밖에 없	수밖에 없	spacing	standard	error	any		'밖에'는 조사라 붙여 쓴다		
+면 안되	면 안 되	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)		
+면 안돼	면 안 돼	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)		
+면 안됨	면 안 됨	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)		
+서는 안되	서는 안 되	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)		
+서는 안돼	서는 안 돼	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)		
+서는 안됨	서는 안 됨	spacing	standard	error	any		띄어쓰기('안 되다'는 띄어 씀)		
+않되	안 되	spelling	standard	error	any		'안'(부정 부사)과 '않'(않다)은 다르다		
+되도	돼도	spelling	standard	error	any	되도록	맞춤법('되어도'의 준말은 '돼도')		
+지말고	지 말고	spacing	standard	error	any		띄어쓰기(보조 용언 '말다')		
+지말것	지 말 것	spacing	standard	error	any		띄어쓰기(보조 용언 '말다')		
+지말아야	지 말아야	spacing	standard	error	any		띄어쓰기(보조 용언 '말다')		
+하실려면	하시려면	spelling	standard	error	any		맞춤법('-려면' 앞에 ㄹ을 덧붙이지 않음)		
+할려던	하려던	spelling	standard	error	any		맞춤법('-려던' 앞에 ㄹ을 덧붙이지 않음)		
+될려고	되려고	spelling	standard	error	any		맞춤법('-려고' 앞에 ㄹ을 덧붙이지 않음)		
+될려는	되려는	spelling	standard	error	any		맞춤법('-려는' 앞에 ㄹ을 덧붙이지 않음)		

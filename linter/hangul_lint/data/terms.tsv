@@ -1,0 +1,41 @@
+# R5 기본 용어 묶음. 한 문서에서 같은 묶음의 말을 섞어 쓰면 소수 쪽을 표시한다(경고, 자동 수정 없음).
+# 선호 용어를 강제하려면 프로젝트 용어집 .hangul/glossary.tsv를 쓴다.
+# 열: group term preferred(1=기본 선호) boundary(any|left|short) exclude(앞뒤 12자 안에 있으면 건너뜀)
+group	term	preferred	boundary	exclude
+user	사용자	1	any	
+user	유저		left	슈퍼\s*유저|엔드\s*유저|유저\s*에이전트|유저\s*스토리|유저\s*네임|유저네임|유저명
+user	이용자		any	
+error	오류	1	any	
+error	에러		any	
+repo	저장소	1	any	(?:객체|키-?값|파일|데이터|이미지|아티팩트|비밀|시크릿|패키지|컨테이너|블롭|영구|임시|세션|분산|백업|로그|캐시)\s*저장소|저장소\s*(?:용량|공간|계층|클래스|엔진|비용)
+repo	리포지터리		any	
+repo	레포		left	레포트
+setting	설정	1	any	
+setting	세팅		any	
+deploy	배포	1	any	
+deploy	디플로이		any	디플로이먼트
+request	요청	1	any	
+request	리퀘스트		any	(?:풀|머지)\s*리퀘스트
+response	응답	1	any	
+response	리스폰스		any	
+feature	기능	1	any	
+feature	피처		any	피처\s*(?:플래그|토글|브랜치|스토어|엔지니어링|맵)
+param	매개변수	1	any	
+param	파라미터		any	
+func	함수	1	any	
+func	펑션		any	
+object	객체	1	any	
+object	오브젝트		any	
+perm	권한	1	any	
+perm	퍼미션		any	
+login	로그인	1	any	
+login	사인인		any	
+login	로그온		any	
+queue	큐	1	short	
+queue	대기열		any	
+webhook	웹훅	1	any	
+webhook	웹후크		any	
+webhook	웹 훅		any	
+auth	인증	1	any	
+auth	어센티케이션		any	
+auth	오센티케이션		any	
