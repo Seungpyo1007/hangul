@@ -1,0 +1,44 @@
+hangul: 한국어 설계 문서와 명세서를 위한 스킬과 검사기
+
+이 저장소의 일부는 아래 프로젝트의 코드와 자료를 가져오거나 고쳐 썼습니다.
+
+1. humanize-korean (MIT License)
+   Copyright (c) 2026 epoko77-ai
+   - scripts/verify_gates.py: 의무 표현 어간 클래스(_DEONTIC_STEM) → linter/hangul_lint/rules/modality.py
+   - scripts/checks.py: 해요체 판정의 '요' 명사 예외(_YO_NOUN_HEADS) → linter/hangul_lint/segment.py
+   - scripts/lexical_layer.py: 따옴표 구간(_QUOTE_RE), 제외 창(앞뒤 12자) → linter/hangul_lint/markdown.py, rules/orthography.py
+   - skills/humanize-korean/references/metrics_v2.py: 이중 피동 목록(_DOUBLE_PASSIVE_TOKENS, '여지다' 계열 제외)
+     → linter/hangul_lint/rules/translationese.py
+   - scripts/console.py: force_utf8_console() → linter/hangul_lint/cli.py
+   - references/ai-tell-taxonomy.md A-8(이중 피동·'~게 되다') 분류
+
+   MIT License 전문:
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+   associated documentation files (the "Software"), to deal in the Software without restriction, including
+   without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+   following conditions:
+   The above copyright notice and this permission notice shall be included in all copies or substantial
+   portions of the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+   LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+   EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+   THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+2. 참고 자료(내용을 싣지 않고 기준으로만 삼음)
+   - 국립국어원 표준국어대사전·외래어 표기 용례(CC BY-SA): linter/hangul_lint/data/orthography.tsv 항목을
+     하나씩 확인한 기준(사전 원문은 싣지 않음)
+   - 한글 맞춤법(사이시옷·띄어쓰기), 외래어 표기법(문화체육관광부 고시)
+   - INCOSE Guide to Writing Requirements, ISO/IEC/IEEE 29148: 애매한 요구어(R7) 기준
+   - RFC 2119·KS A 0001: 요구 표현 수준 구분(R3)
+
+3. 평가용 대조 말뭉치
+   - Kubernetes 한국어 문서(kubernetes/website, CC BY 4.0): eval/corpus/에 내려받아 오탐 검사에만 씁니다.
+     저장소에는 넣지 않습니다(.gitignore).
+
+4. 사례 연구 원본 문서
+   - 충청남도 지방도 포장상태조사분석평가 및 시스템DB구축 용역 제안요청서(충청남도 도로철도항공과,
+     나라장터 입찰공고 R26BK01535618 첨부): 사례 연구를 누구나 다시 확인할 수 있도록 받은 PDF와 PDF에서
+     뽑은 글자를 고치지 않고 eval/case-study-rfp/original/에 실었습니다. 받은 주소, 날짜, 해시는 source.json에
+     있습니다.
