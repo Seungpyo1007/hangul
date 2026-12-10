@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+# 평가 실행 결과와 내려받은 대조 말뭉치는 저장소에 넣지 않는다
+eval/runs/
+eval/corpus/
+eval/blind/
