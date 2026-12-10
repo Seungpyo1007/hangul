@@ -1,0 +1,14 @@
+{
+  "name": "hangul-local",
+  "owner": {
+    "name": "hangul"
+  },
+  "description": "hangul 플러그인을 로컬에서 설치할 때 쓰는 마켓플레이스",
+  "plugins": [
+    {
+      "name": "hangul",
+      "source": "./",
+      "description": "한국어 설계 문서와 명세서의 표기와 문체를 바로잡는 스킬과 검사기"
+    }
+  ]
+}

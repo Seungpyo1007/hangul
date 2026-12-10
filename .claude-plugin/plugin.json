@@ -1,0 +1,18 @@
+{
+  "name": "hangul",
+  "version": "0.1.0",
+  "description": "한국어로 설계 문서와 명세서를 쓸 때 표기와 문체를 바로잡는 스킬과 검사기(hangul-lint). 표준 표기, 영문 뒤 조사, 요구 표현, 섞인 문체, 번역투를 잡는다.",
+  "author": {
+    "name": "hangul contributors"
+  },
+  "repository": "https://github.com/Seungpyo1007/hangul",
+  "license": "MIT",
+  "keywords": [
+    "korean",
+    "한국어",
+    "spec",
+    "design-doc",
+    "lint",
+    "markdown"
+  ]
+}
