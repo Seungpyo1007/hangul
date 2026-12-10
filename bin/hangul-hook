@@ -1,0 +1,19 @@
+#!/bin/sh
+# hangul-lint 훅 런처: Python 3.11 이상을 찾아 linter/hangul_lint/hook.py를 실행한다.
+# 맞는 Python이 없으면 한 번만 알리고 통과한다. HANGUL_LINT=off면 아무것도 하지 않는다.
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ "${HANGUL_LINT:-}" = "off" ]; then cat >/dev/null; exit 0; fi
+for c in python3.15 python3.14 python3.13 python3.12 python3.11 python3 /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+  p=$(command -v "$c" 2>/dev/null) || continue
+  if "$p" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
+    exec "$p" -I -c 'import sys; sys.path.insert(0, sys.argv[1]); from hangul_lint.hook import main; sys.exit(main(sys.argv[2:]))' "$ROOT/linter" "$@"
+  fi
+done
+cat >/dev/null
+DATA=${CLAUDE_PLUGIN_DATA:-${XDG_CACHE_HOME:-$HOME/.cache}/hangul-lint}
+mkdir -p "$DATA" 2>/dev/null
+if [ ! -f "$DATA/no-python-notified" ]; then
+  : > "$DATA/no-python-notified"
+  printf '%s\n' '{"systemMessage": "hangul-lint: Python 3.11 이상을 찾지 못해 한국어 문서 검사를 건너뛴다. Python 3.11 이상을 설치하면 다음 세션부터 동작한다."}'
+fi
+exit 0

@@ -1,0 +1,20 @@
+{
+  "description": "hangul-lint: 한국어 마크다운 문서를 저장 직후 검사해서 자동으로 고칠 수 있는 오류는 고치고 경고는 응답이 끝날 때 한 번 보여 준다",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/hangul-hook\" post-tool-use", "timeout": 30 }]
+      }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/hangul-hook\" stop", "timeout": 30 }] }
+    ],
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/hangul-hook\" session-start", "timeout": 10 }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/hangul-hook\" session-end", "timeout": 10 }] }
+    ]
+  }
+}
