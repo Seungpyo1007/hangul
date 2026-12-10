@@ -44,3 +44,4 @@ def test_register_judge_prompt_formats():
     text = J.REGISTER_PROMPT.format(task="과제", content="내용", a="A 문서", b="B 문서")
     assert "말투" in text and "A 문서" in text and "{" in text
     assert "말투" in J.summarize([], J.REGISTER_CRITERIA).splitlines()[0]
+    assert J._avg([4, [5], None], 1) == [4.5]

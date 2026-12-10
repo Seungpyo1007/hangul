@@ -207,6 +207,7 @@ def cmd_llm(args) -> int:
 
 
 def _avg(rows, n: int = len(CRITERIA)):
+    rows = [[r] if n == 1 and isinstance(r, (int, float)) else r for r in rows]  # 기준이 하나면 숫자 하나로 답하기도 한다
     rows = [r for r in rows if isinstance(r, list) and len(r) == n]
     if not rows:
         return None
