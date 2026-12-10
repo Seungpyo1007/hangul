@@ -1,0 +1,4 @@
+preferred	variants	level	note
+테넌트	입주사|고객사	error	계약 단위
+객체	오브젝트	error	저장 단위
+할당량	쿼터	error	테넌트별 저장 한도

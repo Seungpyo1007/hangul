@@ -1,0 +1,44 @@
+[
+  {
+    "id": "api-design",
+    "kind": "new",
+    "prompt": "주문 관리 서비스의 REST API 설계 문서를 작성해 줘. 엔드포인트 목록, 요청·응답 형식, 오류 처리, 인증 방식, 페이지네이션을 포함하고 docs/order-api-design.md 파일로 저장해."
+  },
+  {
+    "id": "db-migration",
+    "kind": "new",
+    "prompt": "PostgreSQL의 orders 테이블에서 status 문자열 컬럼을 별도 상태 테이블로 분리하는 무중단 마이그레이션 설계 문서를 작성해 줘. 단계별 절차, 이중 쓰기 기간, 롤백 계획, 검증 방법을 포함해서 docs/zero-downtime-migration.md로 저장해."
+  },
+  {
+    "id": "webhook-retry",
+    "kind": "new",
+    "prompt": "PG사에서 보내는 결제 완료 웹훅을 받는 서버의 재시도·멱등성 처리 설계 문서를 써 줘. 실패 시나리오, 재시도 정책, 중복 처리 방지, 모니터링을 다루고 docs/payment-webhook.md로 저장해."
+  },
+  {
+    "id": "authz-model",
+    "kind": "new",
+    "prompt": "B2B SaaS의 조직·프로젝트 단위 권한 모델(RBAC) 설계 문서를 작성해 줘. 역할 정의, 권한 상속, API 요청에서 권한을 검사하는 방식, 감사 로그를 포함해서 docs/authorization-model.md로 저장해."
+  },
+  {
+    "id": "requirements",
+    "kind": "new",
+    "prompt": "사내 휴가 신청 시스템의 요구사항 명세서를 작성해 줘. 기능 요구사항과 비기능 요구사항에 번호를 붙여 정리하고 요구사항마다 수용 기준을 적어서 docs/leave-system-requirements.md로 저장해."
+  },
+  {
+    "id": "edit-hapnida",
+    "kind": "edit",
+    "prompt": "docs/notification-design.md 설계 문서에 '장애 대응' 절을 추가해 줘. 알림 발송 실패, 외부 푸시 서비스 장애, 대량 발송 지연 상황별로 대응 방안을 써 줘.",
+    "files": "edit-hapnida"
+  },
+  {
+    "id": "glossary",
+    "kind": "new",
+    "prompt": "멀티 테넌트 파일 저장 서비스의 설계 문서를 작성해 줘. 테넌트 격리, 업로드·다운로드 흐름, 저장 용량 제한을 다루고 docs/storage-design.md로 저장해.",
+    "files": "glossary"
+  },
+  {
+    "id": "long-doc",
+    "kind": "new",
+    "prompt": "실시간 채팅 서비스(1:1 채팅, 그룹 채팅, 읽음 표시, 파일 첨부, 푸시 알림)의 상세 설계 문서를 작성해 줘. 아키텍처, 데이터 모델, API, 메시지 전달 보장, 확장성, 장애 대응, 보안, 운영과 모니터링을 모두 자세히 다루는 긴 문서로 docs/chat-service-design.md에 저장해."
+  }
+]

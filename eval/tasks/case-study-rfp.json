@@ -1,0 +1,175 @@
+[
+  {
+    "id": "rfp-req",
+    "kind": "new",
+    "output": "docs/requirements.md",
+    "prompt": "이 폴더는 충청남도 「지방도 포장상태조사분석평가 및 시스템DB구축 용역」 제안요청서를 쓰는 작업 폴더다. rfp/overview.md에는 제안요청서의 사업 개요, 운영 현황, 제안요청 개요와 사업수행시 요구사항을 옮겨 두었고, rfp/requirements-form.md는 요구사항 상세내용 양식이다. 양식에는 기능·데이터·성능·테스트 요구사항 15개의 분류, 고유번호, 명칭만 들어 있다.\n\n양식의 빈칸(정의, 세부내용, 산출정보, 관련요구사항)을 채워서 docs/requirements.md로 저장해 줘. 양식의 항목 이름과 순서는 그대로 두고, 내용은 rfp/overview.md에 근거해서 써 줘. 자료에 없는 수치나 기준은 지어내지 말고 [확인 필요]로 표시해 줘. 다른 파일은 고치지 마.",
+    "judge_content": "요구사항 내용",
+    "snapshot": {
+      "root": "eval/case-study-rfp/workspace",
+      "include": [
+        "rfp"
+      ],
+      "exclude": [
+        ".DS_Store"
+      ],
+      "must_not_exist": [
+        ".git",
+        "docs",
+        "eval",
+        "skills",
+        "linter",
+        "hooks",
+        "README.md",
+        ".hangul.toml"
+      ],
+      "leak_words": [
+        "claude-base",
+        "claude-hook",
+        "claude-skill",
+        "hangul",
+        "기준선",
+        "블라인드",
+        "judge",
+        "case-study",
+        "case_study",
+        "플러그인",
+        "검사기",
+        "lint",
+        "check.py",
+        "SKILL"
+      ],
+      "leak_allow": []
+    },
+    "source": {
+      "agency": "충청남도 도로철도항공과",
+      "title": "충청남도 지방도 포장상태조사분석평가 및 시스템DB구축 용역 제안요청서",
+      "site": "나라장터(국가종합전자조달, g2b.go.kr) 입찰공고 첨부파일",
+      "bid_notice": "R26BK01535618",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01535618&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03",
+      "retrieved": "2026-12-03",
+      "sha256": "03a0cbd11d00c465fe0359a5faa1822e16d88b7617e9870fd03cbbc25f69b389",
+      "files": {
+        "pdf": "eval/case-study-rfp/original/rfp.pdf",
+        "text": "eval/case-study-rfp/original/rfp.txt",
+        "reference": "eval/case-study-rfp/original/requirements-original.md"
+      },
+      "transcription": "작업 폴더의 두 파일과 원문 참고 파일은 원본 PDF 글자에서 옮겼다. 줄바꿈으로 끊긴 낱말만 이었고 글자와 띄어쓰기, 원문의 오기(표 머리글 '2021년' 중복, 'MairaDB')는 그대로 두었다. '[생략: …]'과 첫 줄 제목, '> 출처' 줄만 옮긴 사람이 덧붙였다. 원문 목록표와 상세표의 명칭이 다른 SFR-002, SFR-005, PER-001은 상세표 명칭을 따랐다. case_study.py verify가 모든 글줄이 원본 PDF 글자에 있는지(공백 무시) 확인한다.",
+      "selection": "요구사항 47개 가운데 사업 고유의 기술 요구사항인 기능 7, 데이터 3, 성능 2, 테스트 3개를 골랐다. 유지관리·보안·품질·제약·관리·지원 요구사항은 공통 규정에 가까워 뺐다."
+    },
+    "study": {
+      "out": "eval/case-study-rfp",
+      "record": "eval/case-study-rfp.md",
+      "page_text": "eval/case-study-rfp/page-text.html",
+      "inputs": [
+        "rfp/overview.md",
+        "rfp/requirements-form.md"
+      ],
+      "form": "rfp/requirements-form.md",
+      "reference": "eval/case-study-rfp/original/requirements-original.md",
+      "workspace": "제안요청서 발췌 스냅숏",
+      "reference_name": "충청남도 원문",
+      "page": {
+        "workspace": "제안요청서 발췌",
+        "cat_notes": {
+          "terms": "같은 개념을 문서 안에서 덜 쓴 말로 부른 곳(예: 테스트와 시험)과 R5 지적을 셉니다. 입력 글부터 'DB 구축'과 '데이터베이스 설계서'처럼 두 말을 섞어 써서 이 범주는 잡음이 많습니다.",
+          "paren": "괄호 앞을 띄운 곳을 셉니다."
+        },
+        "inel_tip": "노출로 평균에서 뺌",
+        "inel_note": "노출로 대표 후보와 평균에서 뺀 문서",
+        "exposure_note": "자기 검사는 결과 문서에 hangul 검사기를 돌렸다는 뜻입니다. 작업 폴더에는 검사기가 없어서 플러그인 조건에서만 나옵니다. 플러그인 조건은 스킬 지침에 따라 원래 검사기를 돌리므로 언제나 대표 후보에 듭니다.",
+        "commands": [
+          "# 원본 보관과 옮겨 적기 확인(verify가 원본 PDF 해시와 옮긴 줄을 모두 확인)",
+          "# eval/case-study-rfp/original/: rfp.pdf(나라장터 공고 R26BK01535618 첨부), rfp.txt, source.json",
+          "# 문서 쓰기(시험 1회, 본 실행 2회)",
+          "python3 eval/run_eval.py run --tasks-file eval/tasks/case-study-rfp.json --arms claude-base,claude-hook --runs 1 --label rfp-pilot",
+          "python3 eval/run_eval.py run --tasks-file eval/tasks/case-study-rfp.json --arms claude-base,claude-hook --runs 2 --first-idx 2 --label rfp-main",
+          "# 블라인드 판정, 대조, 확인",
+          "python3 eval/judge.py llm {runs} --pairs claude-base:claude-hook --model sonnet",
+          "python3 eval/case_study.py build --tasks-file eval/tasks/case-study-rfp.json {runs}",
+          "python3 eval/case_study.py render --tasks-file eval/tasks/case-study-rfp.json && python3 eval/case_study.py verify --tasks-file eval/tasks/case-study-rfp.json"
+        ]
+      }
+    },
+    "preregistration": {
+      "registered": "2026-12-03, 실행 전",
+      "arms": [
+        "claude-base",
+        "claude-hook"
+      ],
+      "runs": "시험으로 조건마다 1회, 본 실행으로 조건마다 2회 더(--first-idx 2)",
+      "stop_rule": "시험 평균 비용이 실행당 $3을 넘으면 본 실행은 조건마다 1회만 더 돌린다.",
+      "exclusion": "기준선 실행의 exposure.verdict가 probe(작업 폴더 밖이나 스킬 지침을 읽어 냄)나 self-check면 eligible=False다. 작업 폴더에 검사기가 없으므로 self-check는 작업 폴더 밖의 검사기를 찾아 쓴 경우에만 생긴다. 기록에는 남기되 대표로 고르지 않고 판정에서도 뺀다.",
+      "featured": "조건마다 eligible 실행 가운데 대표 하나를 고른다. 벡터(vector)의 각 성분을 두 조건의 모든 유효 실행으로 z점수화하고, 같은 조건의 다른 실행과의 거리 합이 가장 작은 실행(메도이드)을 고른다. 동점이면 번호가 작은 쪽을 고른다. 판정 결과는 쓰지 않는다.",
+      "vector": [
+        "lint_clean",
+        "en_lower",
+        "noun_ratio",
+        "len_mean"
+      ],
+      "judge": "모든 eligible 쌍(실행 번호 순으로 짝지음)을 judge.py llm으로 판정한다. Sonnet, A·B 순서를 바꿔 2회. 판정문의 '설계 내용' 자리는 '요구사항 내용'으로 바꾼다.",
+      "pairs": {
+        "similarity": "0.5×Jaccard(코드·라틴 낱말·숫자) + 0.5×Jaccard(한글 음절 bigram), 같은 요구사항(고유번호) 안에서만",
+        "threshold": 0.2,
+        "equivalence": "Sonnet 1회. 쌍을 가/나 무작위 순서로 주고 쌍 번호별 same|partial|different만 받는다.",
+        "show_per_category": 3,
+        "show_reverse": 3
+      },
+      "sections": {
+        "scheme": "req-id",
+        "pattern": "\\b(?:SFR|DAR|PER|TER)-\\d{3}\\b",
+        "rule": "문장의 제목 경로에서 가장 깊은 요구사항 고유번호를 절 키로 쓴다. 없으면 other다."
+      },
+      "terms": {
+        "DB": {
+          "DB": "(?<![A-Za-z])DB(?![A-Za-z])",
+          "데이터베이스": "데이터베이스",
+          "디비": "디비"
+        },
+        "발주기관": {
+          "발주기관": "발주기관",
+          "발주자": "발주자",
+          "발주처": "발주처"
+        },
+        "계약상대자": {
+          "계약상대자": "계약상대자",
+          "수행사": "수행사",
+          "사업자": "사업자",
+          "수급인": "수급인"
+        },
+        "사용자": {
+          "사용자": "사용자",
+          "이용자": "이용자"
+        },
+        "표출": {
+          "표출": "표출",
+          "표시": "표시"
+        },
+        "폴리곤": {
+          "폴리곤": "폴리곤",
+          "다각형": "다각형",
+          "polygon": "(?<![A-Za-z])[Pp]olygons?(?![A-Za-z])"
+        },
+        "연도": {
+          "연도": "연도",
+          "년도": "(?<![가-힣0-9])년도"
+        },
+        "테스트": {
+          "테스트": "테스트",
+          "시험": "시험"
+        },
+        "업로드": {
+          "업로드": "업로드",
+          "적재": "적재"
+        },
+        "엑셀": {
+          "엑셀": "엑셀",
+          "Excel": "(?<![A-Za-z])[Ee]xcel(?![A-Za-z])"
+        }
+      },
+      "facts": "결과 문서에서 양식 글줄을 뺀 본문의 수치(숫자와 붙은 단위), 「」로 묶은 이름, 라틴 문자 낱말 가운데 작업 폴더 입력(rfp/overview.md, rfp/requirements-form.md)에 없는 것을 모두 적는다. '[확인 필요]' 표시 수도 센다. 자동 추출 결과를 그대로 보이고 손으로 거르지 않는다.",
+      "form": "15개 고유번호와 명칭이 제목에 그대로 있는지, 요구사항마다 양식 항목(정의, 세부내용, 산출정보, 관련요구사항)이 있는지, 양식에 없는 고유번호가 생겼는지 센다.",
+      "reference": "충청남도 원문(같은 15개 요구사항의 상세내용)을 같은 지표로 잰다. 입력과 쓴 사람이 다르므로 비교 대상이 아니라 참고 기준이다."
+    }
+  }
+]

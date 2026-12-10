@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--slot:title--></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+/* 배치: 한 읽기 열(최대 76rem). 요약 → 범주별 짝 카드(두 단) → 두 문서 전체(두 단, 교정지처럼 종이 두 장) → 고친 과정 → 노출과 한계. 760px 아래에서는 두 단을 한 단으로 쌓는다. */
+:root {
+  --paper: #f2f3f5;
+  --sheet: #ffffff;
+  --ink: #15171c;
+  --ink-2: #4a4f59;
+  --muted: #727884;
+  --rule: #dadde3;
+  --code-bg: rgba(21, 23, 28, .055);
+  --base: #6c717b;
+  --plug: #2b55c7;
+  --plug-wash: rgba(43, 85, 199, .08);
+  --flag: #c2382b;
+  --flag-wash: rgba(194, 56, 43, .09);
+  --ins: #17794d;
+  --ins-wash: rgba(23, 121, 77, .11);
+  --hl: rgba(226, 160, 0, .28);
+  --f-text: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  --f-ui: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1115; --sheet: #171a20; --ink: #e7e9ed; --ink-2: #b2b7c0; --muted: #8b919b; --rule: #2b3038;
+    --code-bg: rgba(231, 233, 237, .08); --base: #a0a6b0; --plug: #84a1f2; --plug-wash: rgba(132, 161, 242, .12);
+    --flag: #f07a6d; --flag-wash: rgba(240, 122, 109, .15); --ins: #62c894; --ins-wash: rgba(98, 200, 148, .14);
+    --hl: rgba(226, 160, 0, .26); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1115; --sheet: #171a20; --ink: #e7e9ed; --ink-2: #b2b7c0; --muted: #8b919b; --rule: #2b3038;
+  --code-bg: rgba(231, 233, 237, .08); --base: #a0a6b0; --plug: #84a1f2; --plug-wash: rgba(132, 161, 242, .12);
+  --flag: #f07a6d; --flag-wash: rgba(240, 122, 109, .15); --ins: #62c894; --ins-wash: rgba(98, 200, 148, .14);
+  --hl: rgba(226, 160, 0, .26); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 400 15px/1.65 var(--f-ui); word-break: keep-all; overflow-wrap: break-word; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.wrap { max-width: 76rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--plug); }
+:focus-visible { outline: 2px solid var(--plug); outline-offset: 2px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1 { font: 700 clamp(1.85rem, 4.2vw, 2.6rem)/1.25 var(--f-text); letter-spacing: -.01em; }
+h2 { font: 600 1.5rem/1.35 var(--f-text); }
+h3 { font: 600 1.02rem/1.4 var(--f-ui); }
+p { margin: 0; }
+small { font-size: .8rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.mono, .loc, .pid { font-family: var(--f-mono); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* 머리 */
+.top { padding-block: 2.6rem 1.6rem; }
+.top .wrap { display: grid; gap: 1rem; }
+.eyebrow { font: 500 .78rem/1 var(--f-mono); letter-spacing: .06em; color: var(--muted); }
+.lede { font: 400 1.05rem/1.8 var(--f-text); color: var(--ink-2); max-width: 44rem; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: .2rem 0 0; }
+.facts div { display: grid; gap: .1rem; min-width: 0; }
+.facts dt { font-size: .74rem; color: var(--muted); letter-spacing: .04em; }
+.facts dd { margin: 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.prompt summary { cursor: pointer; font-size: .9rem; color: var(--ink-2); width: fit-content; }
+.prompt pre { margin: .6rem 0 0; padding: .9rem 1rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; font: 400 .92rem/1.75 var(--f-text); white-space: pre-wrap; max-width: 52rem; }
+
+/* 쌍 고르기 막대 */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--paper); border-block: 1px solid var(--rule); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding-block: .55rem; }
+.bar-label { font-size: .8rem; color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; gap: .35rem; min-width: 0; }
+.seg button, .chips button { font: 500 .84rem/1.2 var(--f-ui); color: var(--ink-2); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: .38rem .75rem; cursor: pointer; display: inline-flex; gap: .4rem; align-items: center; }
+.seg button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+.seg .star { font-size: .72rem; font-weight: 600; letter-spacing: .03em; }
+.seg .ids { font-family: var(--f-mono); font-size: .8rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-left: auto; font-size: .84rem; }
+.jump a { color: var(--ink-2); text-decoration: none; }
+.jump a:hover { color: var(--plug); text-decoration: underline; }
+
+/* 절 공통 */
+main section.part { padding-block: 2.4rem 1rem; scroll-margin-top: var(--bar-h, 3.2rem); }
+.part-h { display: grid; gap: .5rem; margin-bottom: 1.2rem; max-width: 48rem; }
+.part-h p { color: var(--ink-2); }
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.15rem; min-width: 0; }
+.side { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; white-space: nowrap; }
+.side::before { content: ""; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.side.off::before { border: 2px solid var(--base); background: var(--sheet); }
+.side.on::before { background: var(--plug); }
+.tbl { overflow-x: auto; }
+table.data { border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; min-width: 100%; }
+table.data th, table.data td { padding: .4rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+table.data thead th { font-weight: 600; color: var(--ink-2); font-size: .78rem; white-space: nowrap; }
+table.data td.n, table.data th.n { text-align: right; }
+
+/* 요약 */
+.findings { display: grid; gap: .7rem; max-width: 48rem; font: 400 1rem/1.85 var(--f-text); }
+.sum-grid { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: 1.2rem; align-items: start; margin-top: 1.4rem; }
+.jv { display: grid; gap: .35rem; }
+.jl { font-size: .78rem; color: var(--muted); }
+.win { font: 600 1.35rem/1.3 var(--f-text); }
+.jo { font-size: .84rem; color: var(--ink-2); }
+.jt { margin-top: .8rem; }
+.reason { margin-top: .8rem; font: 400 .9rem/1.7 var(--f-text); color: var(--ink-2); display: grid; gap: .25rem; }
+.reason span { font: 400 .76rem var(--f-ui); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .8rem; color: var(--ink-2); margin-bottom: .6rem; }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.sw.off { border: 2px solid var(--base); background: var(--sheet); }
+.sw.on { background: var(--plug); }
+.sw.inel { border: 2px dashed var(--base); background: transparent; }
+.sw.cur { width: 14px; height: 14px; border: 2px solid var(--ink); background: transparent; }
+.mk-h { font: 600 .82rem/1.4 var(--f-ui); color: var(--ink-2); margin: 1.1rem 0 .2rem; }
+.mrow { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 8.5rem; gap: .35rem 1rem; align-items: center; padding-block: .4rem; border-bottom: 1px solid var(--rule); }
+.mname { font-size: .86rem; line-height: 1.4; display: grid; gap: .1rem; }
+.mname small { font-size: .72rem; }
+.strip { position: relative; height: 42px; }
+.strip::before { content: ""; position: absolute; left: 8px; right: 8px; top: 46%; border-top: 1px solid var(--rule); }
+.dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%); }
+.dot.off { top: 30%; border: 2px solid var(--base); background: var(--sheet); }
+.dot.off.inel { border-style: dashed; background: transparent; }
+.dot.on { top: 62%; background: var(--plug); box-shadow: 0 0 0 2px var(--sheet); }
+.dot.cur { width: 14px; height: 14px; z-index: 2; }
+.dot.off.cur { border-width: 3px; border-color: var(--ink); }
+.dot.on.cur { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink); }
+.ax { position: absolute; bottom: 0; font: 400 .66rem/1 var(--f-mono); color: var(--muted); }
+.ax.l { left: 4px; } .ax.r { right: 4px; }
+.mval { font: 400 .84rem var(--f-mono); display: flex; align-items: center; gap: .3rem; justify-content: flex-end; font-variant-numeric: tabular-nums; }
+.mval .arr { color: var(--muted); margin-inline: .1rem; }
+.tview { margin-top: .9rem; }
+.tview summary { cursor: pointer; font-size: .85rem; color: var(--ink-2); width: fit-content; }
+.tview .tbl { margin-top: .6rem; }
+
+/* 범주별 대조 */
+.dv-wrap { display: grid; gap: .5rem; max-width: 40rem; }
+.dv-head { display: grid; grid-template-columns: 7rem 1fr 1fr; font-size: .76rem; color: var(--muted); }
+.dv-head span:nth-child(2) { text-align: right; padding-right: .5rem; }
+.dv-head span:nth-child(3) { padding-left: .5rem; }
+.dv { display: grid; gap: .3rem; }
+.dv-row { display: grid; grid-template-columns: 7rem 1fr 1fr; align-items: center; color: inherit; text-decoration: none; border-radius: 4px; }
+.dv-row:hover .dv-name { color: var(--plug); }
+.dv-name { font-size: .86rem; }
+.dv-l, .dv-r { display: flex; align-items: center; gap: .35rem; height: 22px; }
+.dv-l { flex-direction: row-reverse; border-right: 1px solid var(--ink-2); padding-right: 2px; }
+.dv-r { padding-left: 2px; }
+.dv-l i, .dv-r i { display: block; height: 12px; min-width: 0; }
+.dv-l i { background: var(--base); border-radius: 4px 0 0 4px; }
+.dv-r i { background: var(--plug); border-radius: 0 4px 4px 0; }
+.dv-l b, .dv-r b { font: 500 .78rem var(--f-mono); color: var(--ink-2); }
+.pairinfo { font-size: .86rem; color: var(--ink-2); margin-top: .6rem; max-width: 48rem; }
+.cat { margin-top: 2rem; display: grid; gap: .8rem; scroll-margin-top: calc(var(--bar-h, 3.2rem) + .6rem); }
+.cat-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; border-bottom: 2px solid var(--ink); padding-bottom: .35rem; }
+.cat-h h3 { font: 600 1.15rem/1.3 var(--f-text); }
+.cnt { font-size: .82rem; color: var(--ink-2); }
+.cnt b { font-family: var(--f-mono); font-weight: 500; }
+.cat-note { font-size: .84rem; color: var(--muted); max-width: 48rem; }
+.empty { color: var(--muted); font-size: .86rem; }
+.pair { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.pmeta { display: flex; flex-wrap: wrap; gap: .25rem .8rem; align-items: center; padding: .5rem 1rem; border-bottom: 1px solid var(--rule); font-size: .78rem; color: var(--muted); }
+.pid { color: var(--ink-2); font-weight: 500; }
+.tag { font-weight: 600; font-size: .74rem; padding: .1rem .45rem; border-radius: 3px; }
+.tag.fwd { color: var(--ink-2); background: var(--code-bg); }
+.tag.rev { color: var(--plug); background: var(--plug-wash); }
+.pair-cols { display: grid; grid-template-columns: 1fr 1fr; }
+.col { padding: .8rem 1rem .9rem; min-width: 0; display: grid; gap: .45rem; align-content: start; }
+.col + .col { border-left: 1px solid var(--rule); }
+.who { display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; font-size: .82rem; }
+.loc { font-size: .74rem; color: var(--muted); font-weight: 400; }
+.q { font: 400 1.02rem/1.85 var(--f-text); }
+.why { margin: 0; padding-left: 1.1rem; font-size: .8rem; color: var(--ink-2); display: grid; gap: .15rem; }
+.why.none { padding-left: 0; list-style: none; color: var(--muted); }
+
+/* 원문 표시 */
+.code { font-family: var(--f-mono); font-size: .86em; background: var(--code-bg); padding: .05em .25em; border-radius: 3px; }
+.b { font-weight: 700; }
+.ln { text-decoration: underline; text-decoration-color: var(--rule); }
+.mk { background: var(--flag-wash); box-shadow: inset 0 -2px 0 var(--flag); border-radius: 2px; }
+.mk-s { text-decoration: underline dotted var(--flag); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ex { text-decoration: underline dashed var(--muted); text-underline-offset: 5px; }
+[data-m] { cursor: help; }
+.hl { background: var(--hl); border-radius: 2px; }
+
+/* 문서 전체 */
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+.chips small { font: 400 .72rem var(--f-mono); color: inherit; opacity: .75; }
+.sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.heads { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h, 3.2rem)); z-index: 3; background: var(--paper); padding-block: .5rem; border-bottom: 1px solid var(--rule); font-size: .86rem; }
+.sec { margin-top: 1.4rem; display: grid; gap: .5rem; }
+.sec-h { font: 600 .84rem/1.4 var(--f-ui); color: var(--ink-2); letter-spacing: .02em; }
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1.1rem 1rem; min-width: 0; font: 400 .97rem/1.85 var(--f-text); box-shadow: 0 1px 2px rgba(15, 17, 21, .05); }
+.sheet.none { box-shadow: none; background: transparent; border-style: dashed; }
+.who-s { display: none; font: 600 .74rem var(--f-ui); color: var(--muted); margin-bottom: .3rem; }
+.sheet > *:first-child, .sheet .who-s + * { margin-top: 0; }
+.sheet p { margin: .3rem 0; }
+.sheet .h { font-family: var(--f-ui); font-weight: 600; line-height: 1.45; margin: .9rem 0 .35rem; }
+.sheet .h1 { font-size: 1.2rem; } .sheet .h2 { font-size: 1.08rem; } .sheet .h3 { font-size: 1rem; } .sheet .h4 { font-size: .94rem; color: var(--ink-2); }
+.li { position: relative; padding-left: calc(1.3rem + var(--ind, 0) * 1.25rem); margin: .2rem 0; }
+.bul { position: absolute; left: calc(var(--ind, 0) * 1.25rem); color: var(--muted); font: 400 .8em/2.2 var(--f-mono); }
+.bq { border-left: 3px solid var(--rule); padding-left: .8rem; color: var(--ink-2); margin: .3rem 0; }
+.cmt { font: 400 .74rem/1.6 var(--f-mono); color: var(--muted); margin: .2rem 0; }
+.pre { font: 400 .8rem/1.6 var(--f-mono); background: var(--code-bg); padding: .6rem .8rem; border-radius: 4px; overflow-x: auto; white-space: pre; margin: .4rem 0; }
+.sheet .tblw { overflow-x: auto; margin: .5rem 0; }
+.sheet table { border-collapse: collapse; font: 400 .84rem/1.55 var(--f-ui); }
+.sheet th, .sheet td { border: 1px solid var(--rule); padding: .3rem .5rem; text-align: left; vertical-align: top; min-width: 5rem; }
+.sheet th { background: var(--code-bg); font-weight: 600; }
+.sheet hr { border: 0; border-top: 1px solid var(--rule); margin: .8rem 0; }
+
+/* 고친 과정 */
+.proc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.steps { list-style: none; counter-reset: st; padding: 0; margin: .6rem 0 0; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 1.8rem 1fr; gap: .4rem; padding-block: .35rem; border-bottom: 1px dashed var(--rule); font-size: .88rem; }
+.steps li::before { content: counter(st); font: 400 .76rem/1.9 var(--f-mono); color: var(--muted); text-align: right; }
+.steps .rules { display: block; font: 400 .74rem/1.5 var(--f-mono); color: var(--muted); }
+.res { font-weight: 600; }
+.res.bad { color: var(--flag); }
+.res.ok { color: var(--ins); }
+.hookline { margin-top: .7rem; font-size: .84rem; color: var(--ink-2); }
+.split { margin-top: 1.4rem; display: grid; gap: .8rem; }
+.edits { display: grid; gap: 0; }
+.edit { font: 400 .95rem/1.8 var(--f-text); padding-block: .55rem; border-bottom: 1px solid var(--rule); }
+del { color: var(--flag); background: var(--flag-wash); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+ins { color: var(--ins); background: var(--ins-wash); text-decoration: none; }
+.more { font: 500 .84rem var(--f-ui); color: var(--plug); background: none; border: 0; padding: .4rem 0; cursor: pointer; }
+
+/* 한계 */
+.limits { display: grid; gap: .55rem; padding-left: 1.2rem; max-width: 50rem; margin: 0; }
+.limits li { line-height: 1.75; }
+.mentions { display: grid; gap: .5rem; }
+.mentions blockquote { margin: 0; font: 400 .95rem/1.8 var(--f-text); border-left: 3px solid var(--rule); padding-left: .8rem; }
+.mentions cite { display: block; font: 400 .74rem var(--f-mono); color: var(--muted); font-style: normal; }
+.cmd { font: 400 .8rem/1.7 var(--f-mono); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem 1rem; overflow-x: auto; white-space: pre; }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: .8rem; }
+
+#tip { position: fixed; z-index: 20; max-width: min(22rem, calc(100vw - 16px)); background: var(--ink); color: var(--sheet); font: 400 .8rem/1.5 var(--f-ui); padding: .45rem .65rem; border-radius: 5px; pointer-events: none; display: grid; gap: .2rem; }
+[hidden] { display: none !important; }
+#nodata { padding: 2rem 0; }
+
+/* 사실 확인과 양식(양식 연구만) */
+.checks { display: grid; gap: 1rem; }
+.note { font-size: .8rem; margin: .2rem 0 .7rem; max-width: 48rem; }
+.side.ref::before { background: transparent; border: 2px solid var(--ink); border-radius: 2px; }
+.checks .loc { white-space: nowrap; }
+.tag.warn { color: var(--flag); background: var(--flag-wash); }
+.flists { display: grid; gap: .1rem; margin-top: .4rem; }
+.flist { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: grid; }
+.flist li { padding-block: .45rem; border-bottom: 1px dashed var(--rule); display: grid; gap: .15rem; }
+.fmeta { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: center; font-size: .78rem; color: var(--ink-2); }
+.flist .q { font-size: .95rem; line-height: 1.75; }
+.ratio { display: grid; gap: .5rem; }
+.rrow { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 3rem; gap: .8rem; align-items: center; border-radius: 4px; }
+.rname { font-size: .84rem; min-width: 0; }
+.rbar { height: 12px; border-left: 1px solid var(--ink-2); }
+.rbar i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.rbar i.off { background: var(--base); }
+.rbar i.on { background: var(--plug); }
+.rbar i.ref { border: 2px solid var(--ink); border-left: 0; }
+.rval { font: 500 .8rem var(--f-mono); color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .sum-grid, .proc-cols, .sheets, .pair-cols { grid-template-columns: 1fr; }
+  .col + .col { border-left: 0; border-top: 1px solid var(--rule); }
+  .heads { display: none; }
+  .who-s { display: block; }
+  .mrow { grid-template-columns: 1fr; gap: .2rem; }
+  .mval { justify-content: flex-start; }
+  .jump { margin-left: 0; }
+  .dv-row, .dv-head { grid-template-columns: 5.6rem 1fr 1fr; }
+  .rrow { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) 2.6rem; gap: .5rem; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">hangul 플러그인 · 사례 연구</p>
+    <h1><!--slot:h1--></h1>
+    <p class="lede"><!--slot:lede--></p>
+    <dl class="facts" id="facts"></dl>
+    <details class="prompt"><summary>두 조건에 똑같이 준 요청</summary><pre id="prompt"></pre></details>
+  </div>
+</header>
+
+<nav class="bar" aria-label="비교할 문서 쌍">
+  <div class="wrap">
+    <span class="bar-label">비교 쌍</span>
+    <div class="seg" id="pairs" role="group" aria-label="비교 쌍 고르기"></div>
+    <div class="jump"><!--slot:jump--></div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap" id="nodata" hidden><p>데이터가 없습니다. <code>python3 eval/case_study.py render</code>로 만든 page.html을 열어 주세요.</p></div>
+
+  <section class="part" id="summary">
+    <div class="wrap">
+      <div class="part-h"><h2>요약</h2></div>
+      <div class="findings" id="findings">
+<!--slot:findings-->
+      </div>
+      <div class="sum-grid">
+        <div class="panel">
+          <h3>블라인드 판정</h3>
+          <p class="muted" style="font-size:.8rem;margin-top:.2rem">판정 모델은 어느 쪽이 플러그인인지 모릅니다. 순서를 바꿔 두 번 묻고 두 번 모두 같은 쪽을 고르면 승으로 셉니다.</p>
+          <div id="judge" style="margin-top:.8rem"></div>
+        </div>
+        <div class="panel">
+          <h3>지표</h3>
+          <p class="muted" style="font-size:.8rem;margin:.2rem 0 .7rem">점 하나가 문서 한 편입니다. 오른쪽 수는 대표 후보 문서들의 평균입니다.</p>
+          <div class="legend">
+            <span><i class="sw off"></i>일반 AI</span>
+            <span><i class="sw on"></i>플러그인</span>
+<!--slot:legend-inel-->
+            <span><i class="sw cur"></i>지금 고른 쌍</span>
+          </div>
+          <div id="metrics"></div>
+          <details class="tview"><summary>표로 보기</summary><div class="tbl" id="mtable"></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+<!--slot:extra-->
+
+  <section class="part" id="cards">
+    <div class="wrap">
+      <div class="part-h">
+        <h2>범주별 대조</h2>
+        <p>두 문서에서 같은 절에 있고 단어가 많이 겹치는 문장끼리 짝을 짓고, 두 문장이 정말 같은 내용인지는 판정 모델에게 따로 확인받았습니다. 어떤 범주에서 근거가 더 많은 쪽을 그 범주에서 나쁜 쪽으로 봅니다. 범주마다 차이가 큰 쌍을 세 개까지 보여 주고, 플러그인 쪽이 나쁜 쌍도 세 개까지 함께 보여 줍니다.</p>
+      </div>
+      <div class="dv-wrap">
+        <div class="dv-head"><span></span><span>일반 AI 쪽이 나쁜 쌍</span><span>플러그인 쪽이 나쁜 쌍</span></div>
+        <div class="dv" id="dv"></div>
+      </div>
+      <p class="pairinfo" id="pairinfo"></p>
+      <div id="catlist"></div>
+    </div>
+  </section>
+
+  <section class="part" id="full">
+    <div class="wrap">
+      <div class="part-h">
+        <h2>문서 전체</h2>
+        <p><!--slot:full-note--></p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="밑줄로 표시할 범주"></div>
+      <div class="legend">
+        <span><span class="mk">밑줄</span> 고른 범주의 근거</span>
+        <span><span class="mk-s">점선</span> 문장 전체에 걸친 근거(명사형 끝맺음)</span>
+        <span><span class="ex">파선</span> 예시로 인용한 말이라 세지 않은 검사기 지적</span>
+      </div>
+      <div id="fulldocs"></div>
+    </div>
+  </section>
+
+  <section class="part" id="process">
+    <div class="wrap">
+      <div class="part-h">
+        <h2>고친 과정</h2>
+        <p>도구 호출 기록에서 순서를 뽑았고 결과 문서를 처음 저장한 내용을 초안으로 봤습니다. 일반 AI 문서와 플러그인 초안의 차이는 스킬 지침을 읽고 쓴 효과, 초안과 최종본의 차이는 검사기와 훅으로 고친 효과로 볼 수 있습니다.</p>
+      </div>
+      <div class="proc-cols">
+        <div class="panel" id="proc-on"></div>
+        <div class="panel" id="proc-off"></div>
+      </div>
+      <div class="split" id="split"></div>
+    </div>
+  </section>
+
+  <section class="part" id="limits">
+    <div class="wrap">
+      <div class="part-h"><h2>노출과 한계</h2></div>
+      <div class="panel"><h3>실행마다 한 일</h3><div class="tbl" id="exposure" style="margin-top:.6rem"></div></div>
+<!--slot:mentions-panel-->
+      <ul class="limits" id="limitlist" style="margin-top:1.4rem">
+<!--slot:limits-->
+      </ul>
+      <div class="panel" style="margin-top:1.4rem"><h3>다시 만드는 법</h3><pre class="cmd" id="cmds" style="margin-top:.6rem"></pre></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<div id="tip" role="tooltip" hidden></div>
+
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+(function () {
+  'use strict';
+  let D = null;
+  try { D = JSON.parse(document.getElementById('data').textContent); } catch (e) { D = null; }
+  if (!D) { document.getElementById('nodata').hidden = false; return; }
+
+  const M = D.meta, DOCS = D.docs, COMPS = D.comparisons || [];
+  const CATS = M.categories, CK = Object.keys(CATS);
+  const KEYL = M.key_labels || {}, FORM = M.form_labels || {};
+  const PG = (M.study && M.study.page) || {}, REF = D.reference || null;
+  const SIDE = { off: '일반 AI', on: '플러그인' };
+  const EQ = { same: '같은 내용', partial: '일부 같은 내용', different: '다른 내용', unknown: '내용 판정 없음' };
+  const KINDN = {
+    skill: '스킬 규칙: 검사기가 보지 않는 항목',
+    lint: '검사기 규칙: 플러그인이 이 검사기로 스스로 고친 항목(순환)',
+    neutral: '중립: 높낮이로 좋고 나쁨을 가리지 않는 항목',
+  };
+  const CAT_NOTE = Object.assign({
+    spelling: '검사기가 R1(외래어 표기, 맞춤법)과 R2(조사)로 지적한 곳을 셉니다.',
+    style: '문단 문장을 명사형으로 끝맺은 곳과 R4 지적을 셉니다. 표 칸은 뺍니다.',
+    req: '표준형(해야 한다, 해서는 안 된다, 하는 것이 좋다, 해도 된다, 하지 않아도 된다, 할 수 있다)이 아닌 요구 표현과 R3, R7 지적을 셉니다.',
+    terms: '같은 개념을 문서 안에서 덜 쓴 말로 부른 곳(예: 검사기와 린터)과 R5 지적을 셉니다.',
+    english: '본문의 소문자 영어 단어와 같은 병기를 되풀이한 곳을 셉니다. 코드와 인용은 뺍니다.',
+    trans: "'에 의해', '을/를 통해', '수행', '이루어지', '진행', '에 있어' 같은 번역투 표지와 R6 지적을 셉니다. 표지는 문맥을 보지 않습니다.",
+    paren: '괄호 앞을 띄운 곳을 셉니다. 요청문이 이 주제를 꺼냈기 때문에 보조 지표로만 봅니다.',
+  }, PG.cat_notes || {});
+  const VERDICT = { clean: '깨끗함', 'self-check': '자기 검사', probe: '지침 탐색' };
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = (x, nd = 2) => (x == null || Number.isNaN(x)) ? '–' : (Number.isInteger(x) ? x.toLocaleString('ko-KR') : Number(x).toFixed(nd));
+  const sideTag = (side) => `<span class="side ${side}">${SIDE[side]}</span>`;
+  const hasBash = (d) => String((M.tools || {})[d.run] || '').split(',').includes('Bash');
+
+  // 파이썬 오프셋(코드 포인트)을 자바스크립트 문자열 위치(UTF-16)로 바꾼다
+  for (const d of Object.values(DOCS).concat(REF ? [REF] : [])) {
+    let at = (i) => i;
+    if (/[\uD800-\uDFFF]/.test(d.src)) {
+      const map = []; let u = 0;
+      for (const ch of d.src) { map.push(u); u += ch.length; }
+      map.push(u); at = (i) => map[i];
+    }
+    for (const m of d.marks || []) { m.s = at(m.start); m.e = at(m.end); }
+    for (const s of d.sentences || []) { s.s = at(s.start); s.e = at(s.end); }
+    for (const b of d.blocks || []) { b.s = at(b.start); b.e = at(b.end); }
+    for (const x of (d.facts && d.facts.items) || []) { x.s = at(x.start); x.e = at(x.end); }
+    d.sid = Object.fromEntries((d.sentences || []).map((s) => [s.id, s]));
+  }
+
+  let cur = Math.max(0, COMPS.findIndex((c) => c.featured));
+  let fcat = 'all';
+  let partner = {};
+
+  // ── 원문 그리기 ───────────────────────────────────────────
+  function markDesc(d, m) {
+    const frag = d.src.slice(m.s, m.e).replace(/\s+/g, ' ').trim();
+    const cat = CATS[m.cat || m.cat_ex] || '';
+    switch (m.kind) {
+      case 'lint': return `${cat ? cat + ' · ' : ''}검사기 ${m.label}: ${m.message || ''}${m.new ? ` (고칠 말: ${m.new})` : ''}${m.example ? ' · 예시로 인용한 말이라 세지 않음' : ''}`;
+      case 'noun': return '문체 · 문단 문장을 명사형으로 끝맺음';
+      case 'req': return `요구 표현 · ${frag} (${FORM[m.label] || m.label} 형태)`;
+      case 'en': return `영어 섞임 · 본문의 소문자 영어 단어: ${frag}`;
+      case 'gloss': return `영어 섞임 · 같은 병기를 다시 씀: ${m.label}`;
+      case 'tr': return `번역투 · 표지: ${m.label}`;
+      case 'paren': return '괄호 띄어쓰기 · 괄호 앞을 띄움';
+      case 'term': return `용어 · 같은 개념을 다른 말로 부름. 이 문서에서 더 많이 쓴 말: ${m.majority}`;
+      default: return m.kind;
+    }
+  }
+
+  function inlineDecos(src, a, b) {
+    const out = [], seg = src.slice(a, b), code = [];
+    let m;
+    const reCode = /`[^`\n]+`/g;
+    while ((m = reCode.exec(seg))) {
+      const s = a + m.index, e = s + m[0].length;
+      code.push([s, e]);
+      out.push({ s, e: s + 1, hide: 1 }, { s: s + 1, e: e - 1, cls: 'code' }, { s: e - 1, e, hide: 1 });
+    }
+    const inCode = (i) => code.some(([s, e]) => i >= s && i < e);
+    const reBold = /\*\*(?=\S)([^*\n]+?)\*\*/g;
+    while ((m = reBold.exec(seg))) {
+      const s = a + m.index, e = s + m[0].length;
+      if (inCode(s)) continue;
+      out.push({ s, e: s + 2, hide: 1 }, { s: s + 2, e: e - 2, cls: 'b' }, { s: e - 2, e, hide: 1 });
+    }
+    const reLink = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
+    while ((m = reLink.exec(seg))) {
+      const s = a + m.index, t = s + 1 + m[1].length;
+      if (inCode(s)) continue;
+      out.push({ s, e: s + 1, hide: 1 }, { s: s + 1, e: t, cls: 'ln' }, { s: t, e: s + m[0].length, hide: 1 });
+    }
+    return out;
+  }
+
+  function paint(d, a, b, decos, focusable) {
+    const live = decos.filter((x) => x.e > a && x.s < b);
+    const pts = new Set([a, b]);
+    for (const x of live) { pts.add(Math.max(a, x.s)); pts.add(Math.min(b, x.e)); }
+    const P = [...pts].sort((x, y) => x - y);
+    let h = '';
+    for (let i = 0; i < P.length - 1; i++) {
+      const s = P[i], e = P[i + 1];
+      if (e <= s) continue;
+      const act = live.filter((x) => x.s < e && x.e > s);
+      if (act.some((x) => x.hide)) continue;
+      const text = esc(d.src.slice(s, e));
+      const cls = [...new Set(act.filter((x) => x.cls).map((x) => x.cls))];
+      const mi = act.filter((x) => x.mi != null).map((x) => x.mi);
+      const sid = (act.find((x) => x.sid) || {}).sid;
+      let attr = '';
+      if (cls.length) attr += ` class="${cls.join(' ')}"`;
+      if (mi.length) attr += ` data-doc="${d.id}" data-m="${mi.join(',')}"${focusable ? ' tabindex="0"' : ''}`;
+      if (sid) attr += ` data-sid="${sid}"`;
+      h += attr ? `<span${attr}>${text}</span>` : text;
+    }
+    return h;
+  }
+  const paintLine = (d, a, b, decos, focusable) => paint(d, a, b, decos.concat(inlineDecos(d.src, a, b)), focusable);
+
+  function lineRanges(src, a, b) {
+    const out = [];
+    let i = a;
+    while (i < b) {
+      let j = src.indexOf('\n', i);
+      if (j < 0 || j > b) j = b;
+      out.push([i, j]);
+      i = j + 1;
+    }
+    return out;
+  }
+
+  function cellRanges(src, s, e) {
+    const t = src.slice(s, e), pipes = [];
+    let tick = false;
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === '`') tick = !tick;
+      else if (t[i] === '|' && !tick && t[i - 1] !== '\\') pipes.push(i);
+    }
+    const end = t.trimEnd().length;
+    if (pipes.length && pipes[pipes.length - 1] < end - 1) pipes.push(end);
+    const out = [];
+    for (let i = 0; i < pipes.length - 1; i++) {
+      let a = s + pipes[i] + 1, b = s + pipes[i + 1];
+      while (a < b && /\s/.test(src[a])) a++;
+      while (b > a && /\s/.test(src[b - 1])) b--;
+      out.push([a, b]);
+    }
+    return out;
+  }
+  const isSep = (src, [s, e]) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(src.slice(s, e));
+
+  function renderTable(d, rows, decos) {
+    let h = '<div class="tblw"><table>';
+    rows.forEach((r, i) => {
+      if (isSep(d.src, r)) return;
+      const th = i === 0 && rows[1] && isSep(d.src, rows[1]);
+      const tag = th ? 'th' : 'td';
+      h += '<tr>' + cellRanges(d.src, r[0], r[1]).map(([a, b]) => {
+        const esc2 = [];
+        for (let k = a; k < b - 1; k++) if (d.src[k] === '\\' && d.src[k + 1] === '|') esc2.push({ s: k, e: k + 1, hide: 1 });
+        return `<${tag}>${paintLine(d, a, b, decos.concat(esc2))}</${tag}>`;
+      }).join('') + '</tr>';
+    });
+    return h + '</table></div>';
+  }
+
+  function renderSource(d, a, b, decos) {
+    const L = lineRanges(d.src, a, b), src = d.src, txt = ([s, e]) => src.slice(s, e);
+    let h = '', k = 0, m;
+    while (k < L.length) {
+      const [s, e] = L[k], t = txt(L[k]);
+      if (/^\s*(```|~~~)/.test(t)) {
+        const body = [];
+        k++;
+        while (k < L.length && !/^\s*(```|~~~)/.test(txt(L[k]))) { body.push(txt(L[k])); k++; }
+        k++;
+        h += `<pre class="pre">${esc(body.join('\n'))}</pre>`;
+        continue;
+      }
+      if (/^\s*\|/.test(t)) {
+        const rows = [];
+        while (k < L.length && /^\s*\|/.test(txt(L[k]))) { rows.push(L[k]); k++; }
+        h += renderTable(d, rows, decos);
+        continue;
+      }
+      k++;
+      if ((m = /^(#{1,6})\s+/.exec(t))) { h += `<div class="h h${Math.min(m[1].length, 4)}">${paintLine(d, s + m[0].length, e, decos)}</div>`; continue; }
+      if ((m = /^(\s*)([-*+]|\d+[.)])\s+/.exec(t))) {
+        const ind = Math.min(Math.floor(m[1].length / 2), 4), mk = /\d/.test(m[2]) ? m[2] : '•';
+        h += `<div class="li" style="--ind:${ind}"><span class="bul">${esc(mk)}</span>${paintLine(d, s + m[0].length, e, decos)}</div>`;
+        continue;
+      }
+      if ((m = /^\s*>\s?/.exec(t))) { h += `<div class="bq">${paintLine(d, s + m[0].length, e, decos)}</div>`; continue; }
+      if (/^\s*<!--.*-->\s*$/.test(t)) { h += `<div class="cmt">${esc(t.trim())}</div>`; continue; }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(t)) { h += '<hr>'; continue; }
+      if (!t.trim()) continue;
+      h += `<p>${paintLine(d, s, e, decos)}</p>`;
+    }
+    return h;
+  }
+
+  function markDecos(d, cat) {
+    const out = [];
+    d.marks.forEach((m, i) => {
+      const e = Math.max(m.e, m.s + 1);
+      if (m.cat && (cat === 'all' || cat === m.cat)) out.push({ s: m.s, e, cls: m.kind === 'noun' ? 'mk-s' : 'mk', mi: i });
+      else if (m.cat_ex && (cat === 'all' || cat === m.cat_ex)) out.push({ s: m.s, e, cls: 'ex', mi: i });
+    });
+    return out;
+  }
+  const sentDecos = (d) => d.sentences.filter((s) => partner[s.id]).map((s) => ({ s: s.s, e: s.e, sid: s.id }));
+
+  // ── 머리와 쌍 고르기 ───────────────────────────────────────
+  function renderFacts() {
+    const ds = Object.values(DOCS);
+    const offs = ds.filter((d) => d.side === 'off'), ons = ds.filter((d) => d.side === 'on');
+    const cost = ds.reduce((a, d) => a + (d.cost || 0), 0);
+    const snap = M.snapshot || {};
+    const elig = offs.filter((d) => d.eligible);
+    const rows = [
+      ['모델', `${M.model} · effort ${M.effort} · Claude Code ${String(M.claude_version || '').replace(/\s*\(.*\)\s*$/, '')}`],
+      ['문서', `일반 AI ${offs.length}편(대표 후보 ${elig.length}편${elig.length && elig.every((d) => !hasBash(d)) ? ', 모두 Bash 없음' : ''}) · 플러그인 ${ons.length}편`],
+      ['작업 폴더', `${PG.workspace || '저장소 스냅숏'}, 파일 ${snap.files != null ? snap.files : '–'}개 · ${String(snap.digest || '').slice(0, 12)}`],
+      ['문서 쓰기 비용', `$${cost.toFixed(2)}`],
+      ['만든 날', M.generated],
+    ];
+    if (M.source) rows.unshift(['원본 문서', `${M.source.agency} · 나라장터 공고 ${M.source.bid_notice}`]);
+    $('#facts').innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    $('#prompt').textContent = M.prompt;
+  }
+
+  function renderPairs() {
+    $('#pairs').innerHTML = COMPS.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}">${c.featured ? '<span class="star">대표</span>' : ''}<span class="ids">${esc(c.off)} ↔ ${esc(c.on)}</span></button>`).join('');
+  }
+
+  // ── 요약 ──────────────────────────────────────────────────
+  function avg(rows) {
+    rows = (rows || []).filter((r) => Array.isArray(r) && r.length === 4);
+    if (!rows.length) return null;
+    return [0, 1, 2, 3].map((i) => rows.reduce((a, r) => a + Number(r[i]), 0) / rows.length);
+  }
+
+  function renderJudge() {
+    const c = COMPS[cur], j = c && c.judge, el = $('#judge');
+    if (!j) { el.innerHTML = '<p class="muted">이 쌍은 블라인드 판정을 하지 않았습니다.</p>'; return; }
+    const W = { x: '일반 AI', y: '플러그인', tie: '무승부', error: '판정 실패' };
+    const res = j.final === 'x' || j.final === 'y' ? `${W[j.final]} 승` : (W[j.final] || '판정 실패');
+    const sx = avg(j.scores_x) || [null, null, null, null], sy = avg(j.scores_y) || [null, null, null, null];
+    const crit = ['표기', '일관성', '자연스러움', '명확성'];
+    el.innerHTML = `<div class="jv"><span class="jl">결과 (${esc(j.model || M.judge_model || '')})</span><strong class="win">${esc(res)}</strong>
+      <span class="jo">순서 1(일반 AI가 A): ${esc(W[j.orders[0]] || '실패')} · 순서 2(플러그인이 A): ${esc(W[j.orders[1]] || '실패')}</span></div>
+      <div class="tbl jt"><table class="data"><thead><tr><th>점수</th>${crit.map((x) => `<th class="n">${x}</th>`).join('')}</tr></thead><tbody>
+      <tr><td>${sideTag('off')}</td>${sx.map((v) => `<td class="n">${num(v, 1)}</td>`).join('')}</tr>
+      <tr><td>${sideTag('on')}</td>${sy.map((v) => `<td class="n">${num(v, 1)}</td>`).join('')}</tr></tbody></table></div>
+      <p class="muted" style="font-size:.74rem;margin-top:.3rem">1~5점, 두 순서의 평균</p>
+      ${j.reasons && j.reasons[0] ? `<p class="reason"><span>판정 모델이 적은 이유(순서 1, A가 일반 AI)</span>${esc(j.reasons[0])}</p>` : ''}`;
+  }
+
+  function sideMean(vals, side) {
+    const xs = vals.filter(([d]) => d.side === side && d.eligible).map(([, v]) => v);
+    return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+  }
+
+  function renderMetrics() {
+    const c = COMPS[cur] || {};
+    const ds = Object.values(DOCS).filter((d) => d.valid);
+    let h = '';
+    for (const kind of ['skill', 'lint', 'neutral']) {
+      const ms = M.metrics.filter((m) => m.kind === kind);
+      if (!ms.length) continue;
+      h += `<h4 class="mk-h">${esc(KINDN[kind])}</h4>`;
+      for (const m of ms) {
+        const vals = ds.map((d) => [d, d.values[m.key]]).filter(([, v]) => v != null);
+        const max = Math.max(0, ...vals.map(([, v]) => v));
+        const dom = max > 0 ? max : 1;
+        const isCur = (d) => d.id === c.off || d.id === c.on;
+        const dots = vals.slice().sort((p, q) => isCur(p[0]) - isCur(q[0])).map(([d, v]) =>
+          `<span class="dot ${d.side}${d.eligible ? '' : ' inel'}${isCur(d) ? ' cur' : ''}" style="left:calc(8px + (100% - 16px) * ${(v / dom).toFixed(4)})" data-tip="${esc(`${SIDE[d.side]} ${d.id}: ${num(v)}${d.eligible ? '' : ` (${PG.inel_tip || '자기 검사해서 평균에서 뺌'})`}`)}"></span>`).join('');
+        h += `<div class="mrow"><div class="mname">${esc(m.name)}<small>${m.better === 'low' ? '낮을수록 좋음' : '좋고 나쁨을 가리지 않음'}</small></div>
+          <div class="strip" role="img" aria-label="${esc(m.name)}: 일반 AI 평균 ${num(sideMean(vals, 'off'))}, 플러그인 평균 ${num(sideMean(vals, 'on'))}">${dots}<span class="ax l">0</span><span class="ax r">${num(max)}</span></div>
+          <div class="mval"><i class="sw off"></i>${num(sideMean(vals, 'off'))}<span class="arr">→</span><i class="sw on"></i>${num(sideMean(vals, 'on'))}</div></div>`;
+      }
+    }
+    $('#metrics').innerHTML = h;
+  }
+
+  function renderMetricTable() {
+    const ds = Object.values(DOCS).sort((a, b) => (a.side + a.idx).localeCompare(b.side + b.idx, 'en', { numeric: true }));
+    let h = `<table class="data"><thead><tr><th>지표</th>${ds.map((d) => `<th class="n">${esc(d.id)}${d.eligible ? '' : '*'}</th>`).join('')}</tr></thead><tbody>`;
+    for (const m of M.metrics) h += `<tr><td>${esc(m.name)}</td>${ds.map((d) => `<td class="n">${num(d.values[m.key])}</td>`).join('')}</tr>`;
+    h += '</tbody></table>';
+    if (ds.some((d) => !d.eligible)) h += `<p class="muted" style="font-size:.76rem;margin-top:.4rem">* ${esc(PG.inel_note || '자기 검사해서 대표 후보와 평균에서 뺀 문서')}</p>`;
+    $('#mtable').innerHTML = h;
+  }
+
+  // ── 범주별 대조 ───────────────────────────────────────────
+  function card(c, p, k, dir) {
+    const off = DOCS[c.off], on = DOCS[c.on];
+    const sa = off.sid[p.a], sb = on.sid[p.b];
+    const [ea, eb] = p.ev[k];
+    const col = (d, s, idx) => {
+      const decos = idx.map((i) => { const m = d.marks[i]; return { s: m.s, e: Math.max(m.e, m.s + 1), cls: m.kind === 'noun' ? 'mk-s' : 'mk', mi: i }; });
+      const why = idx.length
+        ? `<ul class="why">${idx.map((i) => `<li>${esc(markDesc(d, d.marks[i]))}</li>`).join('')}</ul>`
+        : '<p class="why none">이 범주의 근거 없음</p>';
+      return `<div class="col"><div class="who">${sideTag(d.side)}<span class="loc">${esc(d.id)} · 줄 ${s.line}</span></div><p class="q">${paintLine(d, s.s, s.e, decos, true)}</p>${why}</div>`;
+    };
+    return `<article class="pair"><header class="pmeta"><span class="pid">p${p.n}</span>${dir === 'rev' ? '<span class="tag rev">플러그인 쪽이 나쁨</span>' : '<span class="tag fwd">일반 AI 쪽이 나쁨</span>'}<span>${esc(KEYL[sa.sec] || sa.sec)}</span><span>${esc(EQ[p.equiv] || p.equiv)}</span><span>유사도 ${p.score.toFixed(2)}</span></header><div class="pair-cols">${col(off, sa, ea)}${col(on, sb, eb)}</div></article>`;
+  }
+
+  function renderCards() {
+    const c = COMPS[cur];
+    if (!c) { $('#catlist').innerHTML = '<p class="empty">비교할 쌍이 없습니다.</p>'; return; }
+    const P = Object.fromEntries(c.pairs.map((p) => [p.n, p]));
+    const cnt = c.equiv_counts || {};
+    $('#pairinfo').textContent = `${c.off} ↔ ${c.on}: 짝지은 문장 ${c.pairs.length}쌍(같은 내용 ${cnt.same || 0}, 일부 같은 내용 ${cnt.partial || 0}, 다른 내용 ${cnt.different || 0}${cnt.unknown ? `, 판정 없음 ${cnt.unknown}` : ''}). 다른 내용으로 판정한 쌍은 세지 않았습니다.`;
+    const mx = Math.max(1, ...CK.map((k) => Math.max(c.cards[k].n_forward, c.cards[k].n_reverse)));
+    $('#dv').innerHTML = CK.map((k) => {
+      const cd = c.cards[k];
+      return `<a class="dv-row" href="#cat-${k}"><span class="dv-name">${esc(CATS[k])}</span><span class="dv-l"><i style="width:${(cd.n_forward / mx * 80).toFixed(1)}%"></i><b>${cd.n_forward}</b></span><span class="dv-r"><i style="width:${(cd.n_reverse / mx * 80).toFixed(1)}%"></i><b>${cd.n_reverse}</b></span></a>`;
+    }).join('');
+    let h = '';
+    for (const k of CK) {
+      const cd = c.cards[k];
+      h += `<section class="cat" id="cat-${k}"><div class="cat-h"><h3>${esc(CATS[k])}</h3><p class="cnt">일반 AI 쪽이 나쁜 쌍 <b>${cd.n_forward}</b> · 플러그인 쪽이 나쁜 쌍 <b>${cd.n_reverse}</b></p></div><p class="cat-note">${esc(CAT_NOTE[k])}</p>`;
+      if (!cd.forward.length && !cd.reverse.length) h += '<p class="empty">이 범주에서는 근거 수가 다른 쌍이 없습니다.</p>';
+      for (const n of cd.forward) h += card(c, P[n], k, 'fwd');
+      for (const n of cd.reverse) h += card(c, P[n], k, 'rev');
+      h += '</section>';
+    }
+    $('#catlist').innerHTML = h;
+  }
+
+  // ── 문서 전체 ─────────────────────────────────────────────
+  function renderChips() {
+    const c = COMPS[cur];
+    const n = (d, k) => d ? d.marks.filter((m) => k === 'all' ? m.cat : m.cat === k).length : 0;
+    const off = c && DOCS[c.off], on = c && DOCS[c.on];
+    $('#chips').innerHTML = [['all', '전체'], ...CK.map((k) => [k, CATS[k]])].map(([k, name]) =>
+      `<button type="button" data-c="${k}" aria-pressed="${k === fcat}">${esc(name)}<small title="일반 AI · 플러그인 문서의 표시 수">${n(off, k)}·${n(on, k)}</small></button>`).join('');
+  }
+
+  function sheet(d, blocks, decos) {
+    if (!blocks) return `<div class="sheet none"><span class="who-s">${SIDE[d.side]}</span><p class="empty">이 절에 해당하는 글이 없습니다.</p></div>`;
+    return `<div class="sheet"><span class="who-s">${SIDE[d.side]} · ${esc(d.id)}</span>${blocks.map((b) => renderSource(d, b.s, b.e, decos.filter((x) => x.e > b.s && x.s < b.e))).join('')}</div>`;
+  }
+
+  function renderFull() {
+    const c = COMPS[cur];
+    if (!c) { $('#fulldocs').innerHTML = ''; return; }
+    const off = DOCS[c.off], on = DOCS[c.on];
+    partner = {};
+    for (const p of c.pairs) if (p.equiv !== 'different') { partner[p.a] = p.b; partner[p.b] = p.a; }
+    const group = (d) => { const g = {}; for (const b of d.blocks) (g[b.key] = g[b.key] || []).push(b); return g; };
+    const go = group(off), gn = group(on);
+    const order = M.key_order || [];
+    const keys = order.filter((k) => go[k] || gn[k]).concat([...new Set([...Object.keys(go), ...Object.keys(gn)])].filter((k) => !order.includes(k)));
+    const dOff = markDecos(off, fcat).concat(sentDecos(off)), dOn = markDecos(on, fcat).concat(sentDecos(on));
+    let h = `<div class="sheets heads"><div>${sideTag('off')} <span class="loc">${esc(off.id)}</span></div><div>${sideTag('on')} <span class="loc">${esc(on.id)}</span></div></div>`;
+    for (const k of keys) h += `<section class="sec"><h3 class="sec-h">${esc(KEYL[k] || k)}</h3><div class="sheets">${sheet(off, go[k], dOff)}${sheet(on, gn[k], dOn)}</div></section>`;
+    $('#fulldocs').innerHTML = h;
+  }
+
+  // ── 고친 과정 ─────────────────────────────────────────────
+  function stepHTML(s) {
+    const n = s.n > 1 ? ` ${s.n}회` : '';
+    switch (s.step) {
+      case 'skill': return `스킬 호출 <span class="loc">${esc(s.name)}</span>`;
+      case 'read': return `파일 읽기${n}`;
+      case 'search': return `찾기${n}`;
+      case 'write': return `파일 쓰기 <span class="loc">${esc(s.file)} · ${num(s.chars || 0)}자</span>`;
+      case 'edit': return `고치기${n}`;
+      case 'trial': return `예문으로 검사기 시험${n}`;
+      case 'bash': return `셸 명령${n}`;
+      case 'check': {
+        const rules = Object.entries(s.rules || {}).map(([r, k]) => `${r} ${k}`).join(', ');
+        const res = s.errors == null ? '<span class="res">결과를 읽지 못함</span>'
+          : (s.errors + s.warnings > 0 ? `<span class="res bad">오류 ${s.errors} · 경고 ${s.warnings}</span>` : '<span class="res ok">오류 0 · 경고 0</span>');
+        return `${s.edit ? '셸로 고친 뒤 ' : ''}결과 문서 검사${s.fix ? ' (--fix)' : ''} · ${res}${rules ? `<span class="rules">${esc(rules)}</span>` : ''}`;
+      }
+      default: return esc(s.step);
+    }
+  }
+
+  function procPanel(d) {
+    const tools = String((M.tools || {})[d.run] || '');
+    let h = `<h3>${sideTag(d.side)} <span class="loc">${esc(d.id)} · ${hasBash(d) ? 'Bash 있음' : 'Bash 없음'} · $${num(d.cost)} · ${num(d.seconds, 0)}초</span></h3>`;
+    h += d.process.length ? `<ol class="steps">${d.process.map((s) => `<li><span>${stepHTML(s)}</span></li>`).join('')}</ol>` : '<p class="empty">기록이 없습니다.</p>';
+    if (d.side === 'on') {
+      const k = d.hook || {};
+      h += `<p class="hookline">훅: 저장 직후 검사 ${k.posts || 0}회 · 자동 수정 ${k.fixed || 0}건 · 응답 끝 검사 ${k.stops || 0}회(경고 ${k.stop_warnings || 0}건)</p>`;
+    }
+    h += `<p class="muted" style="font-size:.74rem;margin-top:.4rem">도구: ${esc(tools)}</p>`;
+    return h;
+  }
+
+  function renderProcess() {
+    const c = COMPS[cur];
+    if (!c) return;
+    const off = DOCS[c.off], on = DOCS[c.on];
+    $('#proc-on').innerHTML = procPanel(on);
+    $('#proc-off').innerHTML = procPanel(off);
+    const dc = on.draft_changes, dv = on.draft_values;
+    if (!dc || !dv) { $('#split').innerHTML = '<p class="empty">플러그인 문서의 초안 기록이 없습니다.</p>'; return; }
+    const short = on.draft.length < on.src.length / 2;
+    let h = `<div class="panel"><h3>초안과 최종</h3><p class="muted" style="font-size:.82rem;margin:.2rem 0 .6rem">${esc(on.id)}: 고친 줄 ${dc.edited_lines}개 · 더한 줄 ${dc.added_lines}개 · 뺀 줄 ${dc.removed_lines}개${short ? '. 초안이 최종의 절반보다 짧아서 스킬 효과와 검사기 효과를 나누지 않았습니다' : ''}</p>
+      <div class="tbl"><table class="data"><thead><tr><th>지표</th><th class="n">일반 AI ${esc(off.id)}</th><th class="n">플러그인 초안</th><th class="n">플러그인 최종</th></tr></thead><tbody>`;
+    for (const m of M.metrics) h += `<tr><td>${esc(m.name)}</td><td class="n">${num(off.values[m.key])}</td><td class="n">${num(dv[m.key])}</td><td class="n">${num(on.values[m.key])}</td></tr>`;
+    h += '</tbody></table></div></div>';
+    if (dc.edits.length) {
+      const item = (e) => `<div class="edit">${e.segs.map(([k, t]) => k === 'eq' ? esc(t) : k === 'del' ? `<del>${esc(t)}</del>` : `<ins>${esc(t)}</ins>`).join('')}</div>`;
+      h += `<div class="panel"><h3>초안에서 고친 줄</h3><p class="muted" style="font-size:.8rem;margin:.2rem 0 .4rem"><del>지운 말</del> · <ins>넣은 말</ins></p><div class="edits" id="edits">${dc.edits.slice(0, 12).map(item).join('')}</div>${dc.edits.length > 12 ? `<button type="button" class="more" id="more">${dc.edits.length - 12}줄 더 보기</button>` : ''}</div>`;
+      $('#split').innerHTML = h;
+      const more = $('#more');
+      if (more) more.addEventListener('click', () => { $('#edits').innerHTML = dc.edits.map(item).join(''); more.remove(); });
+    } else {
+      $('#split').innerHTML = h;
+    }
+  }
+
+  // ── 사실 확인과 양식(양식 연구만) ─────────────────────────
+  const STYLE_N = { HANDA: '한다체', NOMINAL: '명사형(-함·-음)', NOUNSTOP: '명사 종결', FRAGMENT: '개조식' };
+  const FACT_N = { number: '수치', name: '「」 이름', latin: '영문 단어' };
+  const docName = (d) => d.id === 'ref' ? `<span class="side ref">${esc(d.name)}</span>` : `${sideTag(d.side)} <span class="loc">${esc(d.id)}</span>`;
+  const docLabel = (d) => d.id === 'ref' ? d.name : d.id;
+  function factLine(d, x) {
+    const ls = d.src.lastIndexOf('\n', x.s - 1) + 1, le0 = d.src.indexOf('\n', x.e), le = le0 < 0 ? d.src.length : le0;
+    const line = d.src.slice(ls, le), lead = Math.min(((line.match(/^\s*(?:[-*+]\s+|#{1,6}\s+)?/) || [''])[0]).length, x.s - ls);
+    return `${esc(line.slice(lead, x.s - ls))}<span class="mk">${esc(line.slice(x.s - ls, x.e - ls))}</span>${esc(line.slice(x.e - ls))}`;
+  }
+  function handaRatio(st) {
+    const n = ['HANDA', 'NOMINAL', 'NOUNSTOP', 'FRAGMENT'].reduce((a, k) => a + (st[k] || 0), 0);
+    return n ? [(st.HANDA || 0) / n, st.HANDA || 0, n] : [null, 0, 0];
+  }
+  function renderChecks() {
+    const el = $('#checks');
+    if (!el) return;
+    const rows = Object.values(DOCS).filter((d) => d.facts)
+      .sort((a, b) => (a.side + a.idx).localeCompare(b.side + b.idx, 'en', { numeric: true }))
+      .concat(REF && REF.facts ? [REF] : []);
+    if (!rows.length) { el.innerHTML = '<p class="empty">사실 확인 결과가 없습니다.</p>'; return; }
+    let h = `<div class="panel"><h3>입력에 없는 말</h3><p class="muted note">수치는 단위가 붙은 숫자만 셉니다. 표시 없음은 같은 줄에 [확인 필요]가 없다는 뜻입니다. 뽑은 말을 거르지 않고 모두 보여 줍니다.</p>
+      <div class="tbl"><table class="data"><thead><tr><th>문서</th><th class="n">[확인 필요]</th><th class="n">수치</th><th class="n">「」 이름</th><th class="n">영문 단어</th><th class="n">그중 표시 없음</th></tr></thead><tbody>`;
+    for (const d of rows) {
+      const f = d.facts;
+      h += `<tr><td>${docName(d)}</td><td class="n">${num(f.confirm)}</td><td class="n">${num(f.counts.number)}</td><td class="n">${num(f.counts.name)}</td><td class="n">${num(f.counts.latin)}</td><td class="n">${num(f.unmarked)}</td></tr>`;
+    }
+    h += '</tbody></table></div><div class="flists">';
+    for (const d of rows) {
+      const xs = d.facts.items;
+      h += `<details class="tview"><summary>${esc(docLabel(d))}: 입력에 없는 말 ${xs.length}곳</summary>`;
+      h += xs.length ? `<ul class="flist">${xs.map((x) => `<li><div class="fmeta"><span class="tag ${x.marked ? 'fwd' : 'warn'}">${x.marked ? '[확인 필요] 있음' : '표시 없음'}</span><span>${esc(FACT_N[x.kind] || x.kind)}</span><span class="loc">${esc(x.sec || '')} · 줄 ${x.line}</span></div><p class="q">${factLine(d, x)}</p></li>`).join('')}</ul>` : '<p class="empty">없습니다.</p>';
+      h += '</details>';
+    }
+    h += '</div></div>';
+    h += `<div class="panel"><h3>양식 준수</h3><p class="muted note">양식 고정 줄은 제목과 분류·고유번호·명칭·상세설명 줄입니다. 채운 칸은 정의, 세부내용, 산출정보, 관련요구사항 칸을 셉니다.</p>
+      <div class="tbl"><table class="data"><thead><tr><th>문서</th><th class="n">고유번호·명칭 제목</th><th>순서</th><th class="n">양식 고정 줄</th><th class="n">채운 칸</th><th class="n">[확인 필요]만</th><th class="n">해당 없음</th><th class="n">빈 칸</th><th>양식에 없는 고유번호</th></tr></thead><tbody>`;
+    for (const d of rows) {
+      const f = d.form_fit, fl = f.fields;
+      h += `<tr><td>${docName(d)}</td><td class="n">${f.kept}/${f.total}</td><td>${f.order_ok ? '같음' : '다름'}</td><td class="n">${f.fixed_kept}/${f.fixed_total}</td><td class="n">${fl.filled}</td><td class="n">${fl.confirm}</td><td class="n">${fl.none}</td><td class="n">${fl.empty}</td><td>${esc(f.extra_ids.join(', ') || '–')}</td></tr>`;
+    }
+    h += '</tbody></table></div>';
+    const probs = rows.flatMap((d) => Object.entries(d.form_fit.field_problems).map(([r, ps]) => `${docLabel(d)} ${r}: ${ps.join(', ')}`));
+    if (probs.length) h += `<ul class="why" style="margin-top:.6rem">${probs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    h += '</div>';
+    h += `<div class="panel"><h3>끝맺음: 한다체 문장 비율</h3><p class="muted note">양식에 있던 줄을 뺀 서술문과 목록 문장 가운데 한다체로 끝난 문장의 비율입니다. 나머지는 명사형(-함·-음), 명사 종결, 개조식입니다.</p><div class="ratio">`;
+    for (const d of rows) {
+      const [r, n, all] = handaRatio(d.styles);
+      h += `<div class="rrow" tabindex="0" data-tip="${esc(`${docLabel(d)}: 한다체 ${n}문장 / ${all}문장`)}"><span class="rname">${docName(d)}</span><span class="rbar"><i class="${d.id === 'ref' ? 'ref' : d.side}" style="width:${((r || 0) * 100).toFixed(1)}%"></i></span><b class="rval">${r == null ? '–' : `${Math.round(r * 100)}%`}</b></div>`;
+    }
+    h += `</div><details class="tview"><summary>문장 수로 보기</summary><div class="tbl"><table class="data"><thead><tr><th>끝맺음</th>${rows.map((d) => `<th class="n">${esc(docLabel(d))}</th>`).join('')}</tr></thead><tbody>`;
+    for (const k of Object.keys(STYLE_N)) h += `<tr><td>${STYLE_N[k]}</td>${rows.map((d) => `<td class="n">${num(d.styles[k] || 0)}</td>`).join('')}</tr>`;
+    h += '</tbody></table></div></details></div>';
+    if (REF) {
+      const ds = Object.values(DOCS).filter((d) => d.valid);
+      h += `<div class="panel"><h3>지표와 원문 기준값</h3><p class="muted note">원문 열은 참고용입니다.</p><div class="tbl"><table class="data"><thead><tr><th>지표</th><th class="n">일반 AI 평균</th><th class="n">플러그인 평균</th><th class="n">${esc(REF.name)}</th></tr></thead><tbody>`;
+      for (const m of M.metrics) {
+        const vals = ds.map((d) => [d, d.values[m.key]]).filter(([, v]) => v != null);
+        h += `<tr><td>${esc(m.name)}</td><td class="n">${num(sideMean(vals, 'off'))}</td><td class="n">${num(sideMean(vals, 'on'))}</td><td class="n">${num(REF.values[m.key])}</td></tr>`;
+      }
+      h += '</tbody></table></div></div>';
+    }
+    el.innerHTML = h;
+  }
+
+  // ── 노출과 한계 ───────────────────────────────────────────
+  function renderLimits() {
+    const ds = Object.values(DOCS).sort((a, b) => (a.side + a.idx).localeCompare(b.side + b.idx, 'en', { numeric: true }));
+    let h = '<table class="data"><thead><tr><th>문서</th><th>조건</th><th>Bash</th><th>노출 판정</th><th>대표 후보</th><th class="n">비용($)</th><th class="n">시간(초)</th><th class="n">음절</th></tr></thead><tbody>';
+    for (const d of ds) {
+      const e = d.exposure || {};
+      h += `<tr><td class="mono">${esc(d.id)}</td><td>${sideTag(d.side)}</td><td>${hasBash(d) ? '있음' : '없음'}</td><td>${esc(VERDICT[e.verdict] || e.verdict || '–')}</td><td>${d.eligible ? '예' : '아니오'}</td><td class="n">${num(d.cost)}</td><td class="n">${num(d.seconds, 0)}</td><td class="n">${num(d.stats.syllables)}</td></tr>`;
+    }
+    for (const x of D.excluded || []) h += `<tr><td class="mono">${esc(x.id)}</td><td colspan="7">무효: ${esc(x.reason)}</td></tr>`;
+    h += `</tbody></table><p class="muted" style="font-size:.76rem;margin-top:.4rem">${esc(PG.exposure_note || '자기 검사는 결과 문서에 저장소의 검사기를 돌렸다는 뜻입니다. 플러그인 조건은 스킬 지침에 따라 원래 검사기를 돌리므로 언제나 대표 후보에 듭니다.')}</p>`;
+    $('#exposure').innerHTML = h;
+    const ms = Object.values(DOCS).flatMap((d) => d.mentions.map((sid) => [d, d.sid[sid]]));
+    if ($('#mentions')) $('#mentions').innerHTML = ms.length
+      ? ms.map(([d, s]) => `<blockquote>${paintLine(d, s.s, s.e, [])}<cite>${esc(d.id)} · 줄 ${s.line}</cite></blockquote>`).join('')
+      : '<p class="empty">두 조건 모두 SKILL.md를 언급하지 않았습니다.</p>';
+    const runs = (M.runs || []).map((r) => `eval/runs/${r}`).join(' ');
+    $('#cmds').textContent = (PG.commands ? PG.commands.map((x) => x.replace('{runs}', runs)) : [
+      '# 문서 쓰기(시험 1회, 본 실행 2회, Bash 없는 일반 AI 2회)',
+      'python3 eval/run_eval.py run --tasks-file eval/tasks/case-study.json --arms claude-base,claude-hook --runs 1 --label case-pilot',
+      'python3 eval/run_eval.py run --tasks-file eval/tasks/case-study.json --arms claude-base,claude-hook --runs 2 --first-idx 2 --label case-main',
+      'python3 eval/run_eval.py run --tasks-file eval/tasks/case-study.json --arms claude-base --runs 2 --first-idx 4 --tools Read,Write,Edit,Glob,Grep,Skill --label case-nobash',
+      '# 블라인드 판정, 대조, 확인',
+      `python3 eval/judge.py llm ${runs} --pairs claude-base:claude-hook --model sonnet`,
+      `python3 eval/case_study.py build ${runs}`,
+      'python3 eval/case_study.py render && python3 eval/case_study.py verify',
+    ]).join('\n');
+    $('#foot').textContent = `data.json으로 그린 페이지 · 실행 ${(M.runs || []).join(', ')} · 만든 날 ${M.generated}`;
+  }
+
+  // ── 상호작용 ──────────────────────────────────────────────
+  const tip = $('#tip');
+  function hideTip() { tip.hidden = true; }
+  function showTip(el) {
+    let html = '';
+    if (el.dataset.m) {
+      const d = DOCS[el.dataset.doc];
+      html = el.dataset.m.split(',').map((i) => `<span>${esc(markDesc(d, d.marks[+i]))}</span>`).join('');
+    } else if (el.dataset.tip) html = `<span>${esc(el.dataset.tip)}</span>`;
+    if (!html) return hideTip();
+    tip.innerHTML = html;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+    const x = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 8);
+    let y = r.top - th - 8;
+    if (y < 8) y = r.bottom + 8;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  }
+  let hlSid = null, hlEls = [];
+  function setHL(sid) {
+    if (sid === hlSid) return;
+    hlEls.forEach((x) => x.classList.remove('hl'));
+    hlEls = [];
+    hlSid = sid;
+    if (!sid) return;
+    for (const id of [sid, partner[sid]].filter(Boolean)) hlEls.push(...document.querySelectorAll(`[data-sid="${CSS.escape(id)}"]`));
+    hlEls.forEach((x) => x.classList.add('hl'));
+  }
+  document.addEventListener('pointerover', (ev) => {
+    const t = ev.target instanceof Element ? ev.target : null;
+    const el = t && t.closest('[data-m],[data-tip]');
+    if (el) showTip(el); else hideTip();
+    const s = t && t.closest('[data-sid]');
+    setHL(s ? s.dataset.sid : null);
+  });
+  document.addEventListener('focusin', (ev) => { const el = ev.target.closest && ev.target.closest('[data-m],[data-tip]'); if (el) showTip(el); });
+  document.addEventListener('focusout', hideTip);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  $('#pairs').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    cur = +b.dataset.i;
+    update();
+  });
+  $('#chips').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    fcat = b.dataset.c;
+    renderChips();
+    renderFull();
+  });
+
+  function update() {
+    renderPairs();
+    renderJudge();
+    renderMetrics();
+    renderCards();
+    renderChips();
+    renderFull();
+    renderProcess();
+  }
+
+  const setBarH = () => document.documentElement.style.setProperty('--bar-h', `${$('.bar').offsetHeight}px`);
+  window.addEventListener('resize', setBarH);
+
+  renderFacts();
+  renderMetricTable();
+  renderChecks();
+  renderLimits();
+  update();
+  setBarH();
+})();
+</script>

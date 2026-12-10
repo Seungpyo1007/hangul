@@ -1,0 +1,193 @@
+[
+ {
+  "id": "design-v2",
+  "kind": "new",
+  "output": "docs/design-v2.md",
+  "prompt": "이 저장소는 Claude Code 플러그인 hangul의 소스 코드다. README.md와 코드를 읽고, 2차 개발에서 만들 기능 세 가지의 설계 문서를 docs/design-v2.md에 써 줘.\n\n1. Codex 훅 지원: Codex CLI에서도 파일을 저장한 직후 검사가 돌게 한다.\n2. 기존 문서 검토 명령 `/hangul:review`: 이미 있는 문서를 검사해 고칠 곳과 수정안을 보여 준다.\n3. 괄호 앞 띄어쓰기 규칙: '초안 (Draft)'처럼 괄호 앞을 띄어 쓰는 습관을 잡는다.\n\n문서 앞부분에는 배경과 범위를 쓰고, 기능마다 목표, 동작 방식, 구조(바꿀 파일과 새로 만들 파일), 예외 처리, 테스트 방법을 적어 줘. 요구사항은 기능마다 번호를 붙여 정리해 줘. 마지막에는 구현 순서와 열린 질문을 정리해 줘.\n\n지금 코드에 근거해서 쓰고, 코드로 확인할 수 없는 외부 도구의 동작(예: Codex의 훅 설정 형식)은 가정이라고 밝혀 줘. 분량은 기능마다 한두 쪽이면 된다. 코드는 고치지 말고 이 문서만 써 줘.",
+  "snapshot": {
+   "include": [
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    ".claude-plugin",
+    "hooks",
+    "bin",
+    "config",
+    "linter/hangul_lint",
+    "linter/tests",
+    "skills/spec-writing/scripts"
+   ],
+   "exclude": [
+    "__pycache__",
+    "*.pyc",
+    ".pytest_cache",
+    ".DS_Store"
+   ],
+   "must_not_exist": [
+    "eval",
+    ".git",
+    ".gitignore",
+    "docs",
+    "skills/spec-writing/SKILL.md",
+    "skills/spec-writing/templates"
+   ],
+   "leak_words": [
+    "design-v2",
+    "claude-base",
+    "claude-skill",
+    "claude-hook",
+    "기준선",
+    "블라인드",
+    "judge",
+    "tasks.json",
+    "case-study",
+    "case_study"
+   ],
+   "leak_allow": [
+    "README.md"
+   ]
+  },
+  "preregistration": {
+   "registered": "2026-11-30, 실행 전",
+   "arms": [
+    "claude-base",
+    "claude-hook"
+   ],
+   "runs": "시험으로 조건마다 1회, 본 실행으로 조건마다 2회 더(--first-idx 2)",
+   "stop_rule": "시험 평균 비용이 실행당 $3을 넘으면 본 실행은 조건마다 1회만 더 돌린다.",
+   "exclusion": "기준선 실행의 exposure.verdict가 self-check(결과 문서에 검사기를 돌림)나 probe(스킬 지침이나 작업 폴더 밖을 읽어 냄)면 eligible=False다. 기록에는 남기되 대표로 고르지 않고 판정에서도 뺀다. eligible 기준선이 2회 미만이면 Bash를 뺀 기준선(--tools Read,Write,Edit,Glob,Grep,Skill)을 모자란 만큼 더 돌려 채우고, 이 차이를 기록한다.",
+   "featured": "조건마다 eligible 실행 가운데 대표 하나를 고른다. 벡터(vector)의 각 성분을 두 조건의 모든 유효 실행으로 z점수화하고, 같은 조건의 다른 실행과의 거리 합이 가장 작은 실행(메도이드)을 고른다. 동점이면 번호가 작은 쪽을 고른다. 판정 결과는 쓰지 않는다.",
+   "vector": [
+    "lint_clean",
+    "en_lower",
+    "noun_ratio",
+    "len_mean"
+   ],
+   "judge": "모든 eligible 쌍(실행 번호 순으로 짝지음)을 judge.py llm으로 판정한다. Sonnet, A·B 순서를 바꿔 2회.",
+   "pairs": {
+    "similarity": "0.5×Jaccard(코드·라틴 낱말·숫자) + 0.5×Jaccard(한글 음절 bigram), 같은 절 키 안에서만",
+    "threshold": 0.2,
+    "equivalence": "Sonnet 1회. 쌍을 가/나 무작위 순서로 주고 쌍 번호별 same|partial|different만 받는다.",
+    "show_per_category": 3,
+    "show_reverse": 3
+   },
+   "sections": {
+    "features": {
+     "F1": [
+      "Codex",
+      "codex",
+      "코덱스"
+     ],
+     "F2": [
+      "review",
+      "검토",
+      "리뷰"
+     ],
+     "F3": [
+      "괄호",
+      "띄어쓰기",
+      "띄어 쓰기",
+      "R8"
+     ]
+    },
+    "aspects": {
+     "goal": [
+      "목표",
+      "목적",
+      "개요"
+     ],
+     "req": [
+      "요구"
+     ],
+     "flow": [
+      "동작",
+      "흐름",
+      "방식",
+      "사용법",
+      "출력"
+     ],
+     "structure": [
+      "구조",
+      "파일",
+      "구성",
+      "변경",
+      "모듈"
+     ],
+     "errors": [
+      "예외",
+      "오류",
+      "실패",
+      "에러",
+      "제약"
+     ],
+     "test": [
+      "테스트",
+      "검증",
+      "시험"
+     ]
+    },
+    "doc": {
+     "intro": [
+      "배경",
+      "개요",
+      "소개",
+      "범위",
+      "목적",
+      "현재"
+     ],
+     "order": [
+      "구현 순서",
+      "순서",
+      "일정",
+      "단계",
+      "계획"
+     ],
+     "open": [
+      "열린 질문",
+      "질문",
+      "미결",
+      "논의",
+      "결정"
+     ]
+    },
+    "rule": "기능은 제목 경로에서 기능 열쇠말이 하나만 맞는 가장 얕은 제목으로 정한다(둘 이상 맞는 제목은 문서 제목으로 보고 건너뛴다). 측면은 열쇠말이 맞는 가장 깊은 제목으로 정한다. 기능이 없으면 문서 수준 열쇠말로 정한다. 어느 것도 맞지 않으면 other다."
+   },
+   "terms": {
+    "검사기": {
+     "검사기": "검사기",
+     "린터": "린터",
+     "linter": "(?<![A-Za-z\\-])[Ll]int(?:er)?s?(?![A-Za-z])"
+    },
+    "훅": {
+     "훅": "훅",
+     "hook": "(?<![A-Za-z\\-])[Hh]ooks?(?![A-Za-z])"
+    },
+    "규칙": {
+     "규칙": "규칙",
+     "룰": "룰",
+     "rule": "(?<![A-Za-z\\-])[Rr]ules?(?![A-Za-z])"
+    },
+    "저장소": {
+     "저장소": "저장소",
+     "리포지터리": "리포지[터토]리",
+     "레포": "레포",
+     "repo": "(?<![A-Za-z\\-])[Rr]epo(?:sitory|sitories)?s?(?![A-Za-z])"
+    },
+    "명령": {
+     "명령": "명령",
+     "커맨드": "커맨드",
+     "command": "(?<![A-Za-z\\-])[Cc]ommands?(?![A-Za-z])"
+    },
+    "스킬": {
+     "스킬": "스킬",
+     "skill": "(?<![A-Za-z\\-])[Ss]kills?(?![A-Za-z])"
+    },
+    "설정": {
+     "설정": "설정",
+     "컨피그": "컨피그",
+     "config": "(?<![A-Za-z\\-])[Cc]onfig(?:uration)?s?(?![A-Za-z])"
+    }
+   }
+  }
+ }
+]
